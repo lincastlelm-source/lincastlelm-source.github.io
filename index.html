@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINCASTLE TECHNOLOGIES — Engineering Trust. Securing Tomorrow.</title>
+<meta name="description" content="LINCASTLE TECHNOLOGIES — an international technology firm delivering cybersecurity, managed IT, intelligent infrastructure, and custom electronics engineering. Founded by Luqman S. Mussa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0d;
+    --ink2: #101015;
+    --ink3: #16161d;
+    --crimson: #c8102e;
+    --crimson-bright: #e11d3a;
+    --crimson-deep: #8f0a1f;
+    --cream: #f6f1ea;
+    --cream2: #efe7db;
+    --paper: #fbf8f3;
+    --text: #ece8e2;
+    --muted: #8a8680;
+    --muted-light: #6b6760;
+    --border: #21212a;
+    --border-light: #d8cfc0;
+    --gold: #d4a24e;
+    --display: 'Fraunces', serif;
+    --body: 'Archivo', sans-serif;
+  }
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--body);
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--crimson); color: #fff; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--crimson); }
+
+  /* grain */
+  body::after {
+    content:''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 2.5rem; }
+
+  /* ─────────── NAV ─────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(10,10,13,0.6);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition: background .4s, border-color .4s, padding .4s;
+  }
+  nav.scrolled { background: rgba(10,10,13,0.92); border-color: var(--border); padding: 0.8rem 2.5rem; }
+  .brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+  .brand-mark { width: 38px; height: 38px; flex-shrink: 0; }
+  .brand-name {
+    font-family: var(--display); font-weight: 600; font-size: 1.05rem;
+    letter-spacing: 0.04em; color: var(--text); line-height: 1;
+  }
+  .brand-name b { color: var(--crimson-bright); font-weight: 600; }
+  .brand-name small { display:block; font-family: var(--body); font-size: 0.55rem; letter-spacing: 0.32em; color: var(--muted); margin-top: 3px; font-weight: 500; }
+  .nav-links { display: flex; gap: 2.3rem; list-style: none; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.02em; transition: color .25s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--crimson); color: #fff !important; padding: 0.62rem 1.3rem;
+    font-size: 0.74rem !important; font-weight: 600 !important; letter-spacing: 0.04em;
+    border-radius: 2px; transition: background .25s, transform .25s;
+  }
+  .nav-cta:hover { background: var(--crimson-bright); transform: translateY(-1px); }
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .burger span { width: 24px; height: 2px; background: var(--text); display: block; }
+
+  /* ─────────── HERO ─────────── */
+  #hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding-top: 5rem; }
+  .hero-mesh {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 80% 20%, rgba(200,16,46,0.18), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 10% 90%, rgba(143,10,31,0.14), transparent 55%),
+      var(--ink);
+  }
+  .hero-lines { position: absolute; inset:0; z-index:0; opacity: 0.5;
+    background-image: linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 8.33% 100%;
+  }
+  .hero-diamond {
+    position: absolute; right: -6%; top: 50%; transform: translateY(-50%) rotate(0deg);
+    width: 620px; height: 620px; z-index: 0; opacity: 0.9;
+    animation: floaty 9s ease-in-out infinite;
+  }
+  @keyframes floaty { 0%,100%{ transform: translateY(-50%) rotate(0deg);} 50%{ transform: translateY(-54%) rotate(4deg);} }
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--crimson-bright); font-weight: 600; margin-bottom: 1.8rem;
+    opacity: 0; animation: rise .9s .1s forwards;
+  }
+  .eyebrow::before { content:''; width: 28px; height: 1px; background: var(--crimson-bright); display:block; }
+  h1.hero-title {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(2.8rem, 6.5vw, 5.6rem); line-height: 0.98;
+    letter-spacing: -0.015em; margin-bottom: 1.8rem;
+  }
+  h1.hero-title .l { display:block; opacity: 0; animation: rise 1s forwards; }
+  h1.hero-title .l:nth-child(1){ animation-delay: .2s; }
+  h1.hero-title .l:nth-child(2){ animation-delay: .35s; }
+  h1.hero-title .l:nth-child(3){ animation-delay: .5s; }
+  h1.hero-title em { font-style: italic; color: var(--crimson-bright); font-weight: 500; }
+  .hero-sub {
+    font-size: 1.02rem; color: var(--muted); max-width: 540px; line-height: 1.75;
+    margin-bottom: 2.6rem; opacity: 0; animation: rise 1s .65s forwards;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: rise 1s .8s forwards; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; padding: 1rem 1.9rem;
+    border-radius: 2px; transition: all .28s; cursor: pointer; border: 1px solid transparent;
+  }
+  .btn-solid { background: var(--crimson); color: #fff; }
+  .btn-solid:hover { background: var(--crimson-bright); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(200,16,46,0.35); }
+  .btn-line { border-color: var(--border); color: var(--text); background: transparent; }
+  .btn-line:hover { border-color: var(--crimson-bright); color: var(--crimson-bright); }
+  .hero-foot {
+    position: absolute; bottom: 2.2rem; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-light);
+    opacity: 0; animation: rise 1s 1.1s forwards;
+  }
+  .hero-foot .scroll-ind { display:flex; align-items:center; gap: 0.6rem; }
+  .hero-foot .scroll-ind::before { content:''; width: 1px; height: 28px; background: linear-gradient(var(--crimson-bright), transparent); display:block; animation: scrollPulse 2s infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+  @keyframes rise { from { opacity:0; transform: translateY(24px);} to { opacity:1; transform: translateY(0);} }
+
+  /* ─────────── MARQUEE / TRUST ─────────── */
+  .marquee { background: var(--crimson); overflow: hidden; padding: 0.9rem 0; }
+  .marquee-track { display: flex; gap: 4rem; white-space: nowrap; animation: scrollX 26s linear infinite; }
+  .marquee-track span { font-family: var(--display); font-style: italic; font-size: 1.1rem; color: #fff; opacity: 0.92; display:inline-flex; align-items:center; gap: 4rem; }
+  .marquee-track span::after { content:'◆'; font-size: 0.6rem; opacity: 0.6; }
+  @keyframes scrollX { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+
+  /* ─────────── SECTION BASE ─────────── */
+  section.block { padding: 7rem 0; position: relative; }
+  .tag {
+    display:inline-flex; align-items:center; gap: 0.6rem; font-size: 0.7rem;
+    letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600; color: var(--crimson-bright);
+    margin-bottom: 1.4rem;
+  }
+  .tag::before { content:'◆'; font-size: 0.5rem; }
+  h2.head { font-family: var(--display); font-weight: 400; font-size: clamp(2.1rem,4.2vw,3.5rem); line-height: 1.08; letter-spacing: -0.01em; }
+  h2.head em { font-style: italic; color: var(--crimson-bright); }
+  .lead { color: var(--muted); font-size: 1rem; line-height: 1.85; max-width: 580px; }
+
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ─────────── STATS STRIP ─────────── */
+  #stats { background: var(--ink2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stats-grid { display:grid; grid-template-columns: repeat(4,1fr); }
+  .stat-cell { padding: 3.2rem 2rem; border-right: 1px solid var(--border); }
+  .stat-cell:last-child { border-right: none; }
+  .stat-n { font-family: var(--display); font-weight: 500; font-size: 3rem; line-height: 1; color: var(--text); }
+  .stat-n em { color: var(--crimson-bright); font-style: normal; }
+  .stat-l { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-top: 0.8rem; }
+
+  /* ─────────── ABOUT ─────────── */
+  #about .wrap { display:grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-copy h2 { margin: 0.4rem 0 1.6rem; }
+  .about-copy p { color: var(--muted); margin-bottom: 1.3rem; font-size: 0.96rem; line-height: 1.9; }
+  .about-copy p strong { color: var(--text); font-weight: 600; }
+  .about-visual { position: relative; aspect-ratio: 1/1; display:flex; align-items:center; justify-content:center; }
+  .about-ring { position:absolute; inset: 8%; border: 1px solid var(--border); border-radius: 50%; }
+  .about-ring.r2 { inset: 20%; border-color: rgba(200,16,46,0.25); }
+  .about-ring.r3 { inset: 32%; }
+  .about-mark { width: 46%; height: auto; filter: drop-shadow(0 30px 60px rgba(200,16,46,0.35)); animation: floaty 8s ease-in-out infinite; }
+  .about-orbit { position:absolute; width: 12px; height: 12px; background: var(--crimson-bright); border-radius:50%; top: 10%; left: 50%; box-shadow: 0 0 20px var(--crimson-bright); animation: orbit 14s linear infinite; transform-origin: 0 18vw; }
+  @keyframes orbit { from { transform: rotate(0);} to{ transform: rotate(360deg);} }
+
+  /* ─────────── SERVICES ─────────── */
+  #services { background: var(--cream); color: var(--ink); }
+  #services .tag { color: var(--crimson); }
+  #services h2.head { color: var(--ink); }
+  #services .lead { color: var(--muted-light); }
+  .svc-head { display:flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; margin-bottom: 3.5rem; }
+  .svc-grid { display:grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .svc {
+    background: var(--paper); border: 1px solid var(--border-light); padding: 2.4rem 2rem;
+    border-radius: 4px; position: relative; overflow: hidden; transition: transform .35s, box-shadow .35s, border-color .35s;
+  }
+  .svc::before { content:''; position:absolute; top:0; left:0; width:100%; height: 3px; background: var(--crimson); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+  .svc:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(20,10,10,0.12); border-color: var(--paper); }
+  .svc:hover::before { transform: scaleX(1); }
+  .svc-num { font-family: var(--display); font-size: 0.8rem; color: var(--crimson); font-weight: 600; letter-spacing: 0.1em; }
+  .svc-icon { width: 44px; height: 44px; margin: 1.2rem 0 1.3rem; color: var(--crimson); }
+  .svc h3 { font-family: var(--display); font-weight: 600; font-size: 1.25rem; color: var(--ink); margin-bottom: 0.7rem; line-height: 1.2; }
+  .svc p { font-size: 0.86rem; color: var(--muted-light); line-height: 1.75; }
+  .svc ul { list-style:none; margin-top: 1rem; display:flex; flex-wrap:wrap; gap: 0.4rem; }
+  .svc ul li { font-size: 0.66rem; letter-spacing: 0.04em; padding: 0.25rem 0.65rem; background: var(--cream2); border-radius: 2px; color: var(--muted-light); font-weight: 500; }
+
+  /* ─────────── APPROACH ─────────── */
+  #approach { background: var(--ink); }
+  .appr-grid { display:grid; grid-template-columns: 0.8fr 1.2fr; gap: 5rem; align-items: start; }
+  .steps { display:flex; flex-direction: column; }
+  .step { display:flex; gap: 1.6rem; padding: 1.9rem 0; border-top: 1px solid var(--border); }
+  .step:last-child { border-bottom: 1px solid var(--border); }
+  .step-n { font-family: var(--display); font-size: 1.4rem; color: var(--crimson-bright); font-weight: 500; min-width: 3rem; }
+  .step h4 { font-family: var(--display); font-weight: 500; font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .step p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+
+  /* ─────────── FOUNDER ─────────── */
+  #founder { background: var(--ink2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .founder-grid { display:grid; grid-template-columns: 0.9fr 1.1fr; gap: 5rem; align-items: center; }
+  .founder-photo { position: relative; }
+  .founder-card {
+    aspect-ratio: 4/5; background: linear-gradient(160deg, var(--ink3), var(--ink));
+    border: 1px solid var(--border); border-radius: 6px; position: relative; overflow: hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .founder-card::before { content:''; position:absolute; inset:0; background: radial-gradient(circle at 30% 20%, rgba(200,16,46,0.18), transparent 55%); }
+  .founder-initials { font-family: var(--display); font-weight: 300; font-size: 8rem; color: rgba(255,255,255,0.06); }
+  .founder-plate {
+    position:absolute; bottom: 1.4rem; left: 1.4rem; right: 1.4rem;
+    background: rgba(10,10,13,0.78); backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: 4px; padding: 1.1rem 1.3rem;
+  }
+  .founder-plate .fn { font-family: var(--display); font-weight: 600; font-size: 1.15rem; }
+  .founder-plate .fr { font-size: 0.72rem; color: var(--crimson-bright); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 3px; }
+  .founder-copy h2 { margin: 0.4rem 0 1.6rem; }
+  .founder-copy p { color: var(--muted); font-size: 0.97rem; line-height: 1.9; margin-bottom: 1.2rem; }
+  .founder-copy p strong { color: var(--text); }
+  .founder-quote {
+    font-family: var(--display); font-style: italic; font-size: 1.5rem; line-height: 1.4;
+    color: var(--text); border-left: 2px solid var(--crimson); padding-left: 1.6rem; margin: 2rem 0;
+  }
+  .sig { font-family: var(--display); font-style: italic; font-size: 1.6rem; color: var(--crimson-bright); }
+  .founder-tags { display:flex; flex-wrap:wrap; gap: 0.5rem; margin-top: 1.6rem; }
+  .founder-tags span { font-size: 0.68rem; letter-spacing: 0.06em; padding: 0.4rem 0.85rem; border: 1px solid var(--border); border-radius: 2px; color: var(--muted); }
+
+  /* ─────────── INDUSTRIES ─────────── */
+  #industries { background: var(--ink); }
+  .ind-grid { display:grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 3rem; }
+  .ind { background: var(--ink); padding: 2.2rem 1.6rem; transition: background .3s; }
+  .ind:hover { background: var(--ink3); }
+  .ind .ic { color: var(--crimson-bright); font-size: 1.4rem; margin-bottom: 0.9rem; }
+  .ind h4 { font-family: var(--display); font-weight: 500; font-size: 1.05rem; margin-bottom: 0.4rem; }
+  .ind p { font-size: 0.78rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─────────── CTA ─────────── */
+  #cta { background: var(--crimson); color: #fff; text-align: center; padding: 8rem 0; position: relative; overflow: hidden; }
+  #cta::before { content:'◆'; position:absolute; font-size: 30rem; color: rgba(255,255,255,0.04); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  #cta .wrap { position: relative; z-index: 2; }
+  #cta h2 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem,5vw,4rem); line-height: 1.05; margin-bottom: 1.4rem; }
+  #cta h2 em { font-style: italic; }
+  #cta p { color: rgba(255,255,255,0.85); max-width: 540px; margin: 0 auto 2.6rem; font-size: 1.05rem; }
+  .btn-white { background: #fff; color: var(--crimson); }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,0,0,0.25); }
+  .btn-ghost-white { border: 1px solid rgba(255,255,255,0.5); color: #fff; }
+  .btn-ghost-white:hover { background: rgba(255,255,255,0.12); }
+
+  /* ─────────── CONTACT/FOOTER ─────────── */
+  footer { background: var(--ink); padding: 5rem 0 2.5rem; border-top: 1px solid var(--border); }
+  .foot-top { display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 3rem; margin-bottom: 4rem; }
+  .foot-brand .brand { margin-bottom: 1.3rem; }
+  .foot-brand p { color: var(--muted); font-size: 0.88rem; line-height: 1.8; max-width: 340px; }
+  .foot-col h5 { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-light); margin-bottom: 1.3rem; }
+  .foot-col a { display:block; color: var(--text); text-decoration: none; font-size: 0.9rem; margin-bottom: 0.8rem; transition: color .2s; }
+  .foot-col a:hover { color: var(--crimson-bright); }
+  .foot-bottom { display:flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .foot-bottom p { font-size: 0.76rem; color: var(--muted-light); }
+  .socials { display:flex; gap: 0.8rem; }
+  .socials a { width: 38px; height: 38px; border: 1px solid var(--border); border-radius: 2px; display:flex; align-items:center; justify-content:center; color: var(--muted); text-decoration:none; transition: all .25s; font-size: 0.85rem; }
+  .socials a:hover { border-color: var(--crimson); color: var(--crimson-bright); transform: translateY(-2px); }
+
+  /* ─────────── RESPONSIVE ─────────── */
+  @media (max-width: 980px) {
+    .nav-links { display:none; }
+    .burger { display:flex; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat-cell:nth-child(2){ border-right:none; }
+    #about .wrap, .appr-grid, .founder-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .svc-grid { grid-template-columns: 1fr 1fr; }
+    .ind-grid { grid-template-columns: 1fr 1fr; }
+    .foot-top { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-diamond { opacity: 0.25; right: -30%; }
+    .about-visual { max-width: 380px; margin: 0 auto; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 1.4rem; }
+    nav { padding: 1rem 1.4rem; }
+    section.block { padding: 4.5rem 0; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .ind-grid { grid-template-columns: 1fr; }
+    .stat-cell { padding: 2.2rem 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="brand">
+    <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="14" width="72" height="72" rx="14" transform="rotate(45 50 50)" fill="#c8102e"/>
+      <path d="M59 30 L40 70 L44 72 L50 56 L62 60 L64 55 L52 51 L62 33 Z" fill="#fff"/>
+    </svg>
+    <span class="brand-name">LIN<b>CASTLE</b><small>TECHNOLOGIES</small></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Capabilities</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#founder">Founder</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#cta" class="nav-cta">Start a Project</a></li>
+  </ul>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-lines"></div>
+  <svg class="hero-diamond" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="14" y="14" width="72" height="72" rx="14" transform="rotate(45 50 50)" fill="#c8102e" opacity="0.92"/>
+    <path d="M59 30 L40 70 L44 72 L50 56 L62 60 L64 55 L52 51 L62 33 Z" fill="#fff"/>
+  </svg>
+  <div class="wrap hero-content">
+    <span class="eyebrow">Technology · Security · Engineering</span>
+    <h1 class="hero-title">
+      <span class="l">Engineering trust.</span>
+      <span class="l"><em>Securing</em> tomorrow.</span>
+    </h1>
+    <p class="hero-sub">
+      LINCASTLE TECHNOLOGIES is a multidisciplinary technology firm building
+      secure digital infrastructure, intelligent systems, and custom electronics
+      for organizations that refuse to compromise on reliability.
+    </p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn btn-solid">Start a Project →</a>
+      <a href="#services" class="btn btn-line">Explore Capabilities</a>
+    </div>
+  </div>
+  <div class="wrap hero-foot">
+    <span>Headquartered in Dar es Salaam · Serving East Africa &amp; Beyond</span>
+    <span class="scroll-ind">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Cybersecurity</span><span>Managed IT</span><span>Network Engineering</span><span>Smart Surveillance</span><span>Custom Electronics</span><span>Cloud &amp; Data</span><span>Automation</span><span>Advisory</span>
+    <span>Cybersecurity</span><span>Managed IT</span><span>Network Engineering</span><span>Smart Surveillance</span><span>Custom Electronics</span><span>Cloud &amp; Data</span><span>Automation</span><span>Advisory</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-cell reveal"><div class="stat-n">360<em>°</em></div><div class="stat-l">End-to-End Delivery</div></div>
+    <div class="stat-cell reveal"><div class="stat-n">8<em>+</em></div><div class="stat-l">Specialized Practices</div></div>
+    <div class="stat-cell reveal"><div class="stat-n">24<em>/</em>7</div><div class="stat-l">Monitoring &amp; Support</div></div>
+    <div class="stat-cell reveal"><div class="stat-n">100<em>%</em></div><div class="stat-l">Security-First Mindset</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="block">
+  <div class="wrap">
+    <div class="about-copy reveal">
+      <span class="tag">Who We Are</span>
+      <h2 class="head">A single firm for <em>every layer</em> of your technology.</h2>
+      <p>
+        LINCASTLE TECHNOLOGIES brings together cybersecurity specialists, network
+        engineers, software developers, and electronics innovators under one roof.
+        We design, build, deploy, and defend — so our clients deal with
+        <strong>one accountable partner</strong> instead of a dozen vendors.
+      </p>
+      <p>
+        From hardening enterprise networks against modern threats to inventing
+        bespoke computerized electronics, our teams operate at the intersection of
+        <strong>security, infrastructure, and innovation</strong>. We don't just
+        recommend solutions — we install them, maintain them, and stand behind them.
+      </p>
+      <p>
+        Founded on the belief that world-class technology should be accessible to
+        African enterprise, we deliver <strong>international standards with local
+        commitment</strong>.
+      </p>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-ring"></div>
+      <div class="about-ring r2"></div>
+      <div class="about-ring r3"></div>
+      <div class="about-orbit"></div>
+      <svg class="about-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="14" width="72" height="72" rx="14" transform="rotate(45 50 50)" fill="#c8102e"/>
+        <path d="M59 30 L40 70 L44 72 L50 56 L62 60 L64 55 L52 51 L62 33 Z" fill="#fff"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="block">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div>
+        <span class="tag">What We Do</span>
+        <h2 class="head">Capabilities engineered<br>for what's <em>in demand.</em></h2>
+      </div>
+      <p class="lead">Eight integrated practices, one delivery standard. Whatever the brief, we have the team to design it, build it, and keep it running.</p>
+    </div>
+    <div class="svc-grid">
+
+      <div class="svc reveal">
+        <div class="svc-num">01</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Cybersecurity &amp; Offensive Testing</h3>
+        <p>Penetration testing, vulnerability assessment (VAPT), red-team exercises, security audits, and managed defense for organizations that can't afford a breach.</p>
+        <ul><li>VAPT</li><li>SOC</li><li>Compliance</li><li>Incident Response</li></ul>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-num">02</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
+        <h3>Managed IT &amp; Support</h3>
+        <p>Proactive maintenance, helpdesk, system administration, and lifecycle management that keep your operations running with guaranteed uptime.</p>
+        <ul><li>Helpdesk</li><li>Maintenance</li><li>SLA Support</li></ul>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-num">03</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M6 8v3a2 2 0 002 2h8a2 2 0 002-2V8M12 13v3"/></svg>
+        <h3>Network Engineering &amp; Cabling</h3>
+        <p>Enterprise network design, structured cabling, wireless deployment, VPN architecture, and firewall configuration — installed and certified to standard.</p>
+        <ul><li>LAN/WAN</li><li>VPN</li><li>Structured Cabling</li><li>WiFi</li></ul>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-num">04</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C7 2 3 6 3 11c0 4 3 7 9 11 6-4 9-7 9-11 0-5-4-9-9-9z"/><circle cx="12" cy="11" r="3"/></svg>
+        <h3>Smart Surveillance &amp; Access</h3>
+        <p>CCTV, biometric access control, intrusion detection, and integrated smart-security systems — designed, supplied, and installed by our field teams.</p>
+        <ul><li>CCTV</li><li>Biometrics</li><li>Access Control</li></ul>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-num">05</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+        <h3>Custom Electronics &amp; IoT</h3>
+        <p>Computerized electronics inventions, embedded systems, sensor networks, and bespoke hardware — from prototype to production for unique operational challenges.</p>
+        <ul><li>Embedded</li><li>IoT</li><li>Prototyping</li><li>Automation HW</li></ul>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-num">06</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>
+        <h3>Software, Web &amp; Automation</h3>
+        <p>Custom applications, websites, workflow automation, and AI-assisted tooling that turn manual processes into competitive advantage.</p>
+        <ul><li>Web Apps</li><li>Automation</li><li>AI Tooling</li></ul>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-num">07</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 16a4 4 0 010-8 5 5 0 019.6-1.5A3.5 3.5 0 0118 16H6z"/><path d="M12 12v6M9 15l3 3 3-3"/></svg>
+        <h3>Cloud, Backup &amp; Recovery</h3>
+        <p>Cloud migration, hybrid infrastructure, automated backups, and disaster-recovery planning that keep your data resilient and always available.</p>
+        <ul><li>Cloud</li><li>Backup</li><li>DR Planning</li></ul>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-num">08</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v6l9 4 9-4V7M7 9v5"/></svg>
+        <h3>Advisory &amp; Capacity Building</h3>
+        <p>Digital-transformation strategy, technology roadmaps, and hands-on training that leave your teams stronger long after the engagement ends.</p>
+        <ul><li>Strategy</li><li>Training</li><li>Roadmaps</li></ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach" class="block">
+  <div class="wrap appr-grid">
+    <div class="reveal">
+      <span class="tag">How We Work</span>
+      <h2 class="head">Disciplined delivery, <em>every time.</em></h2>
+      <p class="lead" style="margin-top:1.4rem;">A repeatable methodology that removes guesswork — so every engagement is predictable, documented, and built to last.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="step-n">01</div><div><h4>Discover</h4><p>We map your environment, risks, and objectives before recommending anything — no assumptions, no off-the-shelf shortcuts.</p></div></div>
+      <div class="step"><div class="step-n">02</div><div><h4>Design</h4><p>Our specialists architect a solution tailored to your reality, balancing security, performance, and budget.</p></div></div>
+      <div class="step"><div class="step-n">03</div><div><h4>Deploy</h4><p>From installation to configuration, our field and engineering teams build it right and test it thoroughly.</p></div></div>
+      <div class="step"><div class="step-n">04</div><div><h4>Defend &amp; Maintain</h4><p>We monitor, maintain, and continuously improve — staying accountable for the systems we deliver.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder" class="block">
+  <div class="wrap founder-grid">
+    <div class="founder-photo reveal">
+      <div class="founder-card">
+        <span class="founder-initials">LM</span>
+        <div class="founder-plate">
+          <div class="fn">Luqman S. Mussa</div>
+          <div class="fr">Founder &amp; Chief Executive</div>
+        </div>
+      </div>
+    </div>
+    <div class="founder-copy reveal">
+      <span class="tag">Leadership</span>
+      <h2 class="head">Founded by a <em>security-first</em> technologist.</h2>
+      <p>
+        <strong>Luqman S. Mussa</strong> founded LINCASTLE TECHNOLOGIES to close
+        the gap between world-class technology and the organizations that need it
+        most. A cybersecurity strategist and systems engineer, he brings a rare
+        blend of offensive-security depth, infrastructure mastery, and a builder's
+        instinct for invention.
+      </p>
+      <p>
+        Under his leadership, LINCASTLE has grown into a multidisciplinary team
+        spanning security operations, network engineering, software, and custom
+        electronics — united by a single standard: <strong>do the work
+        properly, and own the outcome.</strong>
+      </p>
+      <div class="founder-quote">
+        "Technology only earns trust when it's built with discipline and defended
+        without compromise. That's the standard we hold ourselves to — every
+        engagement, every client."
+      </div>
+      <div class="sig">— Luqman S. Mussa</div>
+      <div class="founder-tags">
+        <span>Cybersecurity Strategy</span>
+        <span>Systems Engineering</span>
+        <span>Infrastructure</span>
+        <span>Innovation</span>
+        <span>Leadership</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries" class="block">
+  <div class="wrap">
+    <div class="reveal" style="max-width:620px;">
+      <span class="tag">Who We Serve</span>
+      <h2 class="head">Trusted across <em>sectors.</em></h2>
+    </div>
+    <div class="ind-grid reveal">
+      <div class="ind"><div class="ic">◆</div><h4>Government &amp; Public</h4><p>Secure infrastructure for agencies and utilities operating critical services.</p></div>
+      <div class="ind"><div class="ic">◆</div><h4>Finance &amp; Fintech</h4><p>Hardened systems and compliance for institutions handling sensitive data.</p></div>
+      <div class="ind"><div class="ic">◆</div><h4>Enterprise &amp; SME</h4><p>Scalable IT, networks, and security tailored to growing businesses.</p></div>
+      <div class="ind"><div class="ic">◆</div><h4>Education &amp; Research</h4><p>Connected campuses, labs, and secure learning environments.</p></div>
+      <div class="ind"><div class="ic">◆</div><h4>Healthcare</h4><p>Reliable infrastructure and data protection for patient-critical systems.</p></div>
+      <div class="ind"><div class="ic">◆</div><h4>Retail &amp; Hospitality</h4><p>Surveillance, networks, and point-of-sale systems that just work.</p></div>
+      <div class="ind"><div class="ic">◆</div><h4>Industrial &amp; Energy</h4><p>Custom electronics, IoT, and monitoring for operational environments.</p></div>
+      <div class="ind"><div class="ic">◆</div><h4>NGO &amp; Development</h4><p>Cost-effective, resilient technology for mission-driven organizations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="wrap">
+    <h2>Let's build something<br><em>worth defending.</em></h2>
+    <p>Tell us what you're working toward. Our team will design a path to get you there — securely.</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a href="mailto:info@lincastle.tech" class="btn btn-white">Book a Consultation →</a>
+      <a href="#" class="btn btn-ghost-white">View Our Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#hero" class="brand">
+          <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="14" width="72" height="72" rx="14" transform="rotate(45 50 50)" fill="#c8102e"/>
+            <path d="M59 30 L40 70 L44 72 L50 56 L62 60 L64 55 L52 51 L62 33 Z" fill="#fff"/>
+          </svg>
+          <span class="brand-name">LIN<b>CASTLE</b><small>TECHNOLOGIES</small></span>
+        </a>
+        <p>Engineering trust. Securing tomorrow. A multidisciplinary technology firm delivering security, infrastructure, and innovation from Dar es Salaam to the world.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Capabilities</h5>
+        <a href="#services">Cybersecurity</a>
+        <a href="#services">Managed IT</a>
+        <a href="#services">Network Engineering</a>
+        <a href="#services">Custom Electronics</a>
+        <a href="#services">Cloud &amp; Data</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="#about">About</a>
+        <a href="#founder">Founder</a>
+        <a href="#industries">Industries</a>
+        <a href="#cta">Contact</a>
+        <a href="mailto:info@lincastle.tech">info@lincastle.tech</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2025 LINCASTLE TECHNOLOGIES. All rights reserved. · Dar es Salaam, Tanzania.</p>
+      <div class="socials">
+        <a href="#" title="LinkedIn">in</a>
+        <a href="#" title="GitHub">⌥</a>
+        <a href="#" title="X">𝕏</a>
+        <a href="#" title="Email">✉</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e,i) => { if (e.isIntersecting) { e.target.style.transitionDelay = (i%4*0.07)+'s'; e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // count-up stats
+  const statIO = new IntersectionObserver((es) => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target.querySelector('.stat-n');
+        const txt = el.innerHTML;
+        const m = txt.match(/^(\d+)/);
+        if (m) {
+          const target = +m[1]; const suffix = txt.slice(m[1].length);
+          let n = 0; const inc = Math.max(1, Math.ceil(target/40));
+          const t = setInterval(() => { n += inc; if (n >= target){ n = target; clearInterval(t);} el.innerHTML = n + suffix; }, 22);
+        }
+        statIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('#stats .stat-cell').forEach(el => statIO.observe(el));
+
+  // mobile menu (simple toggle)
+  document.getElementById('burger').addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--ink2);padding:1.5rem 2.5rem;border-bottom:1px solid var(--border);gap:1.3rem;';
+  });
+</script>
+</body>
+</html>
