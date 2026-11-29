@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="site-root" content="../">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — LINCASTLE TECHNOLOGIES</title>
+<link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+<div id="app"><div class="center"><div class="spin"></div></div></div>
+
+<template id="t-setup">
+  <div class="center"><div class="auth card">
+    <img src="../assets/img/logo-mark.svg" alt="" width="54">
+    <h1>Connect your database</h1>
+    <p>The dashboard needs Supabase. Open <code>assets/js/config.js</code> and paste your <b>Project URL</b> and <b>anon key</b>, then reload. Full steps are in <code>README.md</code>.</p>
+    <a class="btn ghost" href="../">← Back to website</a>
+  </div></div>
+</template>
+
+<template id="t-login">
+  <div class="center"><form class="auth card" id="login">
+    <img src="../assets/img/logo-mark.svg" alt="" width="54">
+    <h1>LINCASTLE Admin</h1>
+    <p>Sign in to manage enquiries, projects and insights.</p>
+    <label>Email<input type="email" name="email" required autocomplete="username"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn" type="submit">Sign in</button>
+    <button class="link" type="button" id="forgot">Forgot password?</button>
+    <div class="msg" id="lmsg" role="status"></div>
+  </form></div>
+</template>
+
+<template id="t-shell">
+  <div class="shell">
+    <aside class="side">
+      <a class="brand" href="../" target="_blank" rel="noopener"><img src="../assets/img/logo-mark.svg" alt="" width="34"><span><b>LIN<i style="font-style:normal;color:#e11d3a">CASTLE</i></b><small>Admin</small></span></a>
+      <nav id="snav">
+        <button data-v="overview">Overview</button>
+        <button data-v="leads">Enquiries <span class="pill" id="newcount" hidden></span></button>
+        <button data-v="projects">Projects</button>
+        <button data-v="posts">Insights</button>
+        <button data-v="settings">Settings</button>
+      </nav>
+      <div class="me"><span id="me"></span><button class="link" id="logout">Sign out</button></div>
+    </aside>
+    <main class="main" id="view"></main>
+  </div>
+</template>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/vendor/supabase.js"></script>
+<script src="../assets/vendor/marked.js"></script>
+<script src="../assets/vendor/purify.js"></script>
+<script src="../assets/js/db.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>

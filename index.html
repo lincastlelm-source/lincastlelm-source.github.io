@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LINCASTLE TECHNOLOGIES — Engineering Trust. Securing Tomorrow.</title>
 <meta name="description" content="LINCASTLE TECHNOLOGIES — an international technology firm delivering cybersecurity, managed IT, intelligent infrastructure, and custom electronics engineering. Founded by Luqman S. Mussa.">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="canonical" href="https://lincastlelm-source.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LINCASTLE TECHNOLOGIES — Engineering Trust. Securing Tomorrow.">
+<meta property="og:description" content="Cybersecurity, managed IT, smart surveillance, network engineering and custom electronics from Dar es Salaam, Tanzania.">
+<meta property="og:url" content="https://lincastlelm-source.github.io/">
+<meta property="og:image" content="https://lincastlelm-source.github.io/assets/img/og.png">
+<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"LINCASTLE TECHNOLOGIES","url":"https://lincastlelm-source.github.io/","logo":"https://lincastlelm-source.github.io/assets/img/logo-mark.svg","telephone":"+255743882882","email":"luqman.s.mussa@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Magomeni Mapipa","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"areaServed":["Tanzania","East Africa"],"founder":{"@type":"Person","name":"Luqman S. Mussa","jobTitle":"Founder & Chief Executive","image":"https://lincastlelm-source.github.io/assets/img/founder.jpg"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -305,6 +316,7 @@
     .stat-cell { padding: 2.2rem 1.4rem; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/upgrade.css">
 </head>
 <body>
 
@@ -322,10 +334,11 @@
     <li><a href="#services">Capabilities</a></li>
     <li><a href="#approach">Approach</a></li>
     <li><a href="#founder">Founder</a></li>
-    <li><a href="#industries">Industries</a></li>
-    <li><a href="#cta" class="nav-cta">Start a Project</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#contact" class="nav-cta">Start a Project</a></li>
   </ul>
-  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- HERO -->
@@ -348,7 +361,7 @@
       for organizations that refuse to compromise on reliability.
     </p>
     <div class="hero-actions">
-      <a href="#cta" class="btn btn-solid">Start a Project →</a>
+      <a href="#contact" class="btn btn-solid">Start a Project →</a>
       <a href="#services" class="btn btn-line">Explore Capabilities</a>
     </div>
   </div>
@@ -515,7 +528,7 @@
   <div class="wrap founder-grid">
     <div class="founder-photo reveal">
       <div class="founder-card">
-        <span class="founder-initials">LM</span>
+        <img src="assets/img/founder.jpg" alt="Luqman S. Mussa, Founder &amp; Chief Executive of LINCASTLE TECHNOLOGIES" width="720" height="720" loading="lazy">
         <div class="founder-plate">
           <div class="fn">Luqman S. Mussa</div>
           <div class="fr">Founder &amp; Chief Executive</div>
@@ -550,6 +563,7 @@
         <span>Infrastructure</span>
         <span>Innovation</span>
         <span>Leadership</span>
+        <span>MSc Information Security (First Class)</span>
       </div>
     </div>
   </div>
@@ -575,22 +589,88 @@
   </div>
 </section>
 
+<!-- WORK -->
+<section id="work" class="block">
+  <div class="wrap">
+    <div class="work-head reveal">
+      <div>
+        <span class="tag">Selected Work</span>
+        <h2 class="head">Projects, products <em>&amp; research.</em></h2>
+      </div>
+      <p class="lead">Client engagements, our own products and lab research. Some client names are withheld under confidentiality agreements.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="work-grid" id="workgrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights" class="block">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div>
+        <span class="tag">Insights</span>
+        <h2 class="head">Practical advice<br><em>from the field.</em></h2>
+      </div>
+      <p class="lead">Plain-language guidance on security, data protection and smart technology for organisations across Tanzania and East Africa.</p>
+    </div>
+    <div class="post-grid" id="postgrid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <a class="more-link" href="insights.html">All insights →</a>
+  </div>
+</section>
+
 <!-- CTA -->
 <section id="cta">
   <div class="wrap">
     <h2>Let's build something<br><em>worth defending.</em></h2>
     <p>Tell us what you're working toward. Our team will design a path to get you there — securely.</p>
     <div class="hero-actions" style="justify-content:center;">
-      <a href="mailto:info@lincastle.tech" class="btn btn-white">Book a Consultation →</a>
-      <a href="#" class="btn btn-ghost-white">View Our Work</a>
+      <a href="#contact" class="btn btn-white">Book a Consultation →</a>
+      <a href="#work" class="btn btn-ghost-white">View Our Work</a>
     </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="block">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="tag">Start a Project</span>
+      <h2 class="head">Tell us what you need <em>protected.</em></h2>
+      <p class="lead" style="margin-top:1.4rem;">Share a few details and we'll come back within one working day — usually with a short call or a site visit.</p>
+      <div class="direct"><img src="assets/img/founder-face.jpg" alt="" width="58" height="58" loading="lazy"><div><b>You'll speak directly with Luqman</b><span>Founder &amp; Chief Executive</span></div></div>
+      <div class="clist" id="contacts"></div>
+    </div>
+    <form class="qform reveal" id="leadform" novalidate>
+      <h3>Request a consultation</h3>
+      <p>Free initial consultation. No obligation.</p>
+      <div class="row">
+        <div class="fld"><label for="f-name">Full name <i>*</i></label><input id="f-name" name="name" required minlength="2" maxlength="120" autocomplete="name"></div>
+        <div class="fld"><label for="f-org">Organisation</label><input id="f-org" name="organisation" maxlength="160" autocomplete="organization"></div>
+      </div>
+      <div class="row">
+        <div class="fld"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+255 …"></div>
+        <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="160" autocomplete="email"></div>
+      </div>
+      <div class="row">
+        <div class="fld"><label for="f-service">Service <i>*</i></label><select id="f-service" name="service" required></select></div>
+        <div class="fld"><label for="f-budget">Budget range</label>
+          <select id="f-budget" name="budget"><option value="">Not sure yet</option><option>Under TZS 1M</option><option>TZS 1M – 5M</option><option>TZS 5M – 20M</option><option>TZS 20M – 50M</option><option>Over TZS 50M</option></select></div>
+      </div>
+      <div class="fld"><label for="f-loc">Location / site</label><input id="f-loc" name="location" maxlength="160" placeholder="e.g. Mbezi Beach, Dar es Salaam"></div>
+      <div class="fld"><label for="f-msg">How can we help? <i>*</i></label><textarea id="f-msg" name="message" required minlength="5" maxlength="4000" placeholder="Describe the site, the problem or the outcome you want…"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" id="f-consent" required> <span>I agree that LINCASTLE TECHNOLOGIES may use these details to respond to my enquiry, in line with Tanzania's Personal Data Protection Act 2022. <a href="privacy.html" style="color:var(--crimson)">Privacy notice</a></span></label>
+      <button class="btn btn-solid" type="submit" id="f-submit">Send request →</button>
+      <div class="fmsg" id="f-msg-box" role="status" aria-live="polite"></div>
+    </form>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
-    <div class="foot-top">
+    <div class="foot-top foot-4">
       <div class="foot-brand">
         <a href="#hero" class="brand">
           <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -610,21 +690,29 @@
         <a href="#services">Cloud &amp; Data</a>
       </div>
       <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="tel:+255743882882">+255 743 882 882</a>
+        <a href="https://wa.me/255743882882" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:luqman.s.mussa@gmail.com">luqman.s.mussa@gmail.com</a>
+        <span class="plain">Magomeni Mapipa, Dar es Salaam</span>
+      </div>
+      <div class="foot-col">
         <h5>Company</h5>
         <a href="#about">About</a>
         <a href="#founder">Founder</a>
         <a href="#industries">Industries</a>
-        <a href="#cta">Contact</a>
-        <a href="mailto:info@lincastle.tech">info@lincastle.tech</a>
+        <a href="#work">Work</a>
+        <a href="insights.html">Insights</a>
+        <a href="#contact">Contact</a>
+        <a href="privacy.html">Privacy notice</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <p>© 2025 LINCASTLE TECHNOLOGIES. All rights reserved. · Dar es Salaam, Tanzania.</p>
+      <p>© <span id="yr">2026</span> LINCASTLE TECHNOLOGIES. All rights reserved. · Dar es Salaam, Tanzania.</p>
       <div class="socials">
-        <a href="#" title="LinkedIn">in</a>
-        <a href="https://github.com/lincastlelm-source" title="GitHub">⌥</a>
-        <a href="#" title="X">𝕏</a>
-        <a href="#" title="Email">✉</a>
+        <a href="https://wa.me/255743882882" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">◉</a>
+        <a href="https://github.com/lincastlelm-source" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">⌥</a>
+        <a href="mailto:luqman.s.mussa@gmail.com" title="Email" aria-label="Email">✉</a>
       </div>
     </div>
   </div>
@@ -665,6 +753,22 @@
     const open = links.style.display === 'flex';
     links.style.cssText = open ? '' : 'display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--ink2);padding:1.5rem 2.5rem;border-bottom:1px solid var(--border);gap:1.3rem;';
   });
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { if (innerWidth <= 980) document.querySelector('.nav-links').style.cssText = ''; }));
 </script>
+<a class="wa" id="wa" href="https://wa.me/255743882882" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"></a>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-x"><button data-close aria-label="Close">×</button></div>
+    <div class="modal-body" id="mbody"></div>
+  </div>
+</div>
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/vendor/marked.js"></script>
+<script src="assets/vendor/purify.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/upgrade.js"></script>
 </body>
 </html>
