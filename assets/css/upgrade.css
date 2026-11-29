@@ -250,3 +250,5 @@ body.sub .btn-solid:hover{background:var(--crimson-bright)}
 .wcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .6s ease}
 .wcard:hover .wcover img,.pcard:hover .wcover img{transform:scale(1.04)}
 .wcover img+*{z-index:2}
+.lc-pre{display:block;margin-bottom:.45rem;color:var(--text);font-weight:600}
+.lc-hr{border:0;border-top:1px dashed var(--border);margin:.8rem 0}
