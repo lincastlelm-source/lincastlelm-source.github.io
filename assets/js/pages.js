@@ -2,7 +2,7 @@ window.Pages = (function(){
   const $ = s => document.querySelector(s);
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
   const MARK = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="14" y="14" width="72" height="72" rx="14" transform="rotate(45 50 50)" fill="#c8102e"/><path d="M59 30 L40 70 L44 72 L50 56 L62 60 L64 55 L52 51 L62 33 Z" fill="#fff"/></svg>';
-  const cover = u => `<div class="wcover">${safeUrl(u) ? `<img src="${esc(u)}" alt="" loading="lazy">` : `<div class="gen">${MARK}</div>`}</div>`;
+  const cover = u => `<div class="wcover"><div class="gen">${MARK}</div>${safeUrl(u) ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>`;
   return {
     async list(){
       const list = await LDB.posts();
@@ -16,7 +16,7 @@ window.Pages = (function(){
       document.querySelector('meta[name="description"]').content = p.excerpt || p.title;
       $('#p-title').textContent = p.title;
       $('#p-meta').textContent = [fmtDate(p.published_at), ...(p.tags || [])].filter(Boolean).join('  ·  ');
-      $('#p-body').innerHTML = (safeUrl(p.cover_url) ? `<img src="${esc(p.cover_url)}" alt="">` : '') + md(p.body);
+      $('#p-body').innerHTML = (safeUrl(p.cover_url) ? `<img src="${esc(p.cover_url)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()" style="width:100%;aspect-ratio:16/9;object-fit:cover">` : '') + md(p.body);
     }
   };
 })();

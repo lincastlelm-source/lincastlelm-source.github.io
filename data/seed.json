@@ -30,9 +30,9 @@
           "value": "5"
         }
       ],
-      "cover_url": "",
+      "cover_url": "https://images.pexels.com/photos/3205735/pexels-photo-3205735.jpeg?auto=compress&cs=tinysrgb&w=1200",
       "featured": true,
-      "published": false,
+      "published": true,
       "sort_order": 1
     },
     {
@@ -42,18 +42,18 @@
       "category": "Web & Digital",
       "division": "smart",
       "year": 2026,
-      "status": "ongoing",
-      "summary": "Taking a real estate company online: brand direction, colour system and a website built to present listings and win enquiries.",
-      "body": "## The brief\n\nDiamold — named for *Diamonds and Gold* — is a real estate company going digital and needed a credible online presence from the ground up.\n\n## What we are doing\n\n- Brand direction and an **Emerald Estate** colour system: deep emerald, antique gold and ivory\n- A responsive website to present the company and its properties\n- Online presence set-up so enquiries reach the team directly\n\n*This engagement is in progress.*",
+      "status": "completed",
+      "summary": "Took a real estate company online: brand direction, a colour system and a website built to present listings and win enquiries.",
+      "body": "## The brief\n\nDiamold — named for *Diamonds and Gold* — is a real estate company going digital and needed a credible online presence from the ground up.\n\n## What we delivered\n\n- Brand direction and an **Emerald Estate** colour system: deep emerald, antique gold and ivory\n- A responsive website to present the company and its properties\n- Online presence set-up so enquiries reach the team directly",
       "tags": [
         "Branding",
         "Website",
         "Real estate"
       ],
       "metrics": [],
-      "cover_url": "",
+      "cover_url": "https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?auto=compress&cs=tinysrgb&w=1200",
       "featured": true,
-      "published": false,
+      "published": true,
       "sort_order": 2
     },
     {
@@ -77,7 +77,7 @@
           "value": "3"
         }
       ],
-      "cover_url": "",
+      "cover_url": "https://images.pexels.com/photos/6077600/pexels-photo-6077600.jpeg?auto=compress&cs=tinysrgb&w=1200",
       "featured": false,
       "published": true,
       "sort_order": 3
@@ -125,7 +125,7 @@
         "Proxmox"
       ],
       "metrics": [],
-      "cover_url": "",
+      "cover_url": "https://images.pexels.com/photos/4508751/pexels-photo-4508751.jpeg?auto=compress&cs=tinysrgb&w=1200",
       "featured": false,
       "published": true,
       "sort_order": 5
@@ -168,7 +168,7 @@
         "Compliance",
         "SMEs"
       ],
-      "cover_url": "",
+      "cover_url": "https://images.pexels.com/photos/8297536/pexels-photo-8297536.jpeg?auto=compress&cs=tinysrgb&w=1200",
       "published": true,
       "published_at": "2026-11-20T09:00:00+03:00"
     },
@@ -181,7 +181,7 @@
         "CCTV",
         "Physical security"
       ],
-      "cover_url": "",
+      "cover_url": "https://images.pexels.com/photos/25384403/pexels-photo-25384403/free-photo-of-cctv-camera-on-a-wall.jpeg?auto=compress&cs=tinysrgb&w=1200",
       "published": true,
       "published_at": "2026-11-12T09:00:00+03:00"
     },
@@ -194,7 +194,7 @@
         "Solar",
         "Energy"
       ],
-      "cover_url": "",
+      "cover_url": "https://images.pexels.com/photos/9875411/pexels-photo-9875411.jpeg?auto=compress&cs=tinysrgb&w=1200",
       "published": true,
       "published_at": "2026-11-05T09:00:00+03:00"
     }

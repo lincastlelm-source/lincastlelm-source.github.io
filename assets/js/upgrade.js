@@ -35,7 +35,7 @@
   modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
-  const cover = (url, badge) => `<div class="wcover">${badge || ''}${safeUrl(url) ? `<img src="${esc(url)}" alt="" loading="lazy">` : `<div class="gen">${MARK}</div>`}</div>`;
+  const cover = (url, badge) => `<div class="wcover">${badge || ''}<div class="gen">${MARK}</div>${safeUrl(url) ? `<img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>`;
   const badge = s => `<span class="wbadge ${esc(s)}">${statusLabel[s] || esc(s)}</span>`;
 
   /* work */
