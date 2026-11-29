@@ -63,10 +63,10 @@
     const p = $('#newcount'); if (p) { p.hidden = !count; p.textContent = count; }
   }
   function go(v){
-    view = ['overview','leads','projects','posts','settings'].includes(v) ? v : 'overview';
+    view = ['overview','leads','chat','projects','posts','settings'].includes(v) ? v : 'overview';
     history.replaceState(null, '', '#' + view);
     $$('#snav button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
-    ({ overview, leads, projects, posts, settings })[view]();
+    ({ overview, leads, chat, projects, posts, settings })[view]();
   }
   const V = html => { $('#view').innerHTML = html; scrollTo(0,0); };
 
@@ -136,6 +136,22 @@
     });
     $('#del').onclick = e => { if (!confirm('Delete this enquiry permanently?')) return; busy(e.target, async () => {
       const { error } = await sb.from('leads').delete().eq('id', l.id); if (error) return fail(error); toast('Deleted'); refreshCount(); go('leads'); }); };
+  }
+
+  /* ---------------- chat questions ---------------- */
+  let cf = 'unanswered';
+  async function chat(){
+    V(`<div class="top"><div><h1>Chat questions</h1><div class="sub">What visitors asked the website assistant. Unanswered ones show where to add new answers.</div></div></div>
+      <div class="bar"><select id="cfs"><option value="unanswered" ${cf==='unanswered'?'selected':''}>Unanswered only</option><option value="handoff" ${cf==='handoff'?'selected':''}>Sent to WhatsApp</option><option value="all" ${cf==='all'?'selected':''}>All questions</option></select></div><div id="ct"><div class="empty">Loading…</div></div>`);
+    $('#cfs').onchange = e => { cf = e.target.value; chat(); };
+    let q = sb.from('chat_questions').select('*').order('created_at', { ascending: false }).limit(300);
+    if (cf === 'unanswered') q = q.eq('answered', false); else if (cf === 'handoff') q = q.eq('handoff', true);
+    const { data, error } = await q; if (error) return fail(error);
+    $('#ct').innerHTML = data.length ? `<table class="tbl"><thead><tr><th>Question</th><th>Result</th><th class="hide-m">When</th><th></th></tr></thead><tbody>${data.map(r => `
+      <tr><td>${esc(r.question)}</td><td><span class="st ${r.handoff ? 'won' : r.answered ? 'quoted' : 'new'}">${r.handoff ? 'WhatsApp' : r.answered ? 'Answered' : 'Unanswered'}</span></td><td class="hide-m s">${ago(r.created_at)}</td>
+      <td><button class="btn danger sm" data-del="${r.id}">Delete</button></td></tr>`).join('')}</tbody></table>`
+      : '<div class="empty">Nothing here yet.</div>';
+    $$('[data-del]').forEach(b => b.onclick = () => busy(b, async () => { const { error } = await sb.from('chat_questions').delete().eq('id', b.dataset.del); if (error) return fail(error); b.closest('tr').remove(); toast('Deleted'); }));
   }
 
   /* ---------------- content lists ---------------- */
