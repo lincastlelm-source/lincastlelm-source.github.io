@@ -1,7 +1,7 @@
 window.Pages = (function(){
   const $ = s => document.querySelector(s);
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
-  const MARK = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="14" y="14" width="72" height="72" rx="14" transform="rotate(45 50 50)" fill="#c8102e"/><path d="M59 30 L40 70 L44 72 L50 56 L62 60 L64 55 L52 51 L62 33 Z" fill="#fff"/></svg>';
+  const MARK = '<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="14" y="14" width="72" height="72" rx="14" transform="rotate(45 50 50)" fill="#c8102e"/><g transform="translate(19.5 25.5) scale(.43)"><path fill="#fff" d="M38 10c6-3 15-2 19 1 2 6 1 14 0 22-1 15 0 31 1 46 0 6 1 11-1 15-5 2-13 2-19 0-3-6-2-14-2-21 0-17-1-33-1-49 0-5 0-10 3-14z"/><path fill="#fff" d="M36 88c10-3 24-4 38-4 11 0 22 1 33 4 3 2 4 6 2 9-4 3-10 2-15 2-14 0-28 1-42 3-5 1-11 2-15-1-3-3-4-10-1-13z"/><path fill="#c8102e" opacity=".35" d="M44 20c1 18 0 40 1 62l-2 0c-1-22 0-44 0-62z M50 16c1 22 1 46 2 70l-1.6 0c-1-24-1-48-1.4-70z"/><path fill="#c8102e" opacity=".3" d="M56 92c14-1 30-1 46 1l0 1.6c-16-1.6-32-1.6-46-1z"/><circle cx="113" cy="86" r="2.4" fill="#fff"/><circle cx="117" cy="92" r="1.5" fill="#fff"/></g></svg>';
   const cover = u => `<div class="wcover"><div class="gen">${MARK}</div>${safeUrl(u) ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>`;
   return {
     async list(){
