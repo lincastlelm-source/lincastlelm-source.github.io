@@ -25,3 +25,12 @@ The original design, red diamond L logo, wordmark and sections are unchanged. Th
 - Projects and articles: use `/admin/`; no code changes needed.
 - Contact details: `assets/js/config.js`. Capabilities and the rest of the page: `index.html`.
 - If the database is unreachable, the site falls back to `data/seed.json`.
+
+## Multi-page structure (since Nov 2026)
+Pages are generated — **do not edit the .html files by hand**.
+- Service text: `_build/services.py` (12 services → `services/<slug>.html`)
+- Shared sections (hero, about, founder, approach, industries, contact form…): `_build/sections/*.html`
+- Header, footer, page heroes, FAQ and CTA band: `_build/build.py`
+- Rebuild after any change: `python3 _build/build.py`, then commit.
+
+Pages: Home · About · Services (+12 service pages) · Work (+project page) · Insights (+article page) · Contact & quote · Privacy · 404.

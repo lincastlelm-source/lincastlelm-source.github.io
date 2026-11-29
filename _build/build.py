@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""Build the LINCASTLE TECHNOLOGIES multi-page site.
+
+Run from the repository root:   python3 _build/build.py
+It writes the .html pages at the root and in services/. Edit content in
+_build/services.py and _build/sections/*.html, never in the generated pages.
+"""
+import html, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from services import SERVICES, FAQ_COMMON
+from brushL import brush, diamond
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEC = os.path.join(os.path.dirname(__file__), 'sections')
+SITE = 'https://lincastlelm-source.github.io/'
+E = html.escape
+
+def sec(name):
+    return open(os.path.join(SEC, name + '.html')).read()
+
+CORE = [s for s in SERVICES if s['group'] == 'core']
+SMART = [s for s in SERVICES if s['group'] == 'smart']
+
+# ------------------------------------------------------------------ chrome
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">')
+
+def head(title, desc, path, extra=''):
+    url = SITE + path
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="site-root" content="./">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta name="theme-color" content="#0a0a0d">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}assets/img/og.png">
+<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+{FONTS}
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/upgrade.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+{extra}</head>
+<body data-page="{E(path or 'index.html')}">
+<a class="skip" href="#main">Skip to content</a>
+'''
+
+def nav(active):
+    def a(href, label, key):
+        cur = ' aria-current="page" class="on"' if key == active else ''
+        return f'<a href="{href}"{cur}>{label}</a>'
+    drop = ''.join(f'<a href="services/{s["slug"]}.html"><span class="dd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{s["icon"]}</svg></span>{E(s["title"])}</a>' for s in CORE)
+    drop2 = ''.join(f'<a href="services/{s["slug"]}.html"><span class="dd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{s["icon"]}</svg></span>{E(s["title"])}</a>' for s in SMART)
+    svc_on = ' on' if active == 'services' else ''
+    return f'''<nav id="nav">
+  <a href="index.html" class="brand" aria-label="LINCASTLE TECHNOLOGIES home">
+    {brush('brand-mark')}
+    <span class="brand-name">LIN<b>CASTLE</b><small>TECHNOLOGIES</small></span>
+  </a>
+  <div class="nav-panel" id="navpanel">
+    <ul class="nav-links">
+      <li>{a('about.html', 'About', 'about')}</li>
+      <li class="has-dd">
+        <a href="services.html" class="dd-toggle{svc_on}"{' aria-current="page"' if active == 'services' else ''}>Services <span class="chev" aria-hidden="true">▾</span></a>
+        <div class="dd" role="menu">
+          <div class="dd-col"><span class="dd-h">Core capabilities</span>{drop}</div>
+          <div class="dd-col"><span class="dd-h">Smart solutions</span>{drop2}<a class="dd-all" href="services.html">All services →</a></div>
+        </div>
+      </li>
+      <li>{a('work.html', 'Work', 'work')}</li>
+      <li>{a('insights.html', 'Insights', 'insights')}</li>
+      <li>{a('contact.html', 'Contact', 'contact')}</li>
+      <li><a href="contact.html#quote" class="nav-cta">Request a Quote</a></li>
+    </ul>
+  </div>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navpanel"><span></span><span></span><span></span></button>
+</nav>
+'''
+
+def footer():
+    caps = ''.join(f'<a href="services/{s["slug"]}.html">{E(s["title"].split(" & ")[0])}</a>' for s in CORE[:6])
+    return f'''<footer>
+  <div class="wrap">
+    <div class="foot-top foot-4">
+      <div class="foot-brand">
+        <a href="index.html" class="brand">{brush('brand-mark')}<span class="brand-name">LIN<b>CASTLE</b><small>TECHNOLOGIES</small></span></a>
+        <p>Engineering trust. Securing tomorrow. A multidisciplinary technology firm delivering security, infrastructure, and innovation from Dar es Salaam to the world.</p>
+      </div>
+      <div class="foot-col"><h5>Services</h5>{caps}<a href="services.html">All services →</a></div>
+      <div class="foot-col"><h5>Contact</h5>
+        <a href="tel:+255743882882">+255 743 882 882</a>
+        <a href="https://wa.me/255743882882" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:luqman.s.mussa@gmail.com">luqman.s.mussa@gmail.com</a>
+        <span class="plain">Magomeni Mapipa, Dar es Salaam</span>
+      </div>
+      <div class="foot-col"><h5>Company</h5>
+        <a href="about.html">About</a><a href="about.html#founder">Founder</a><a href="work.html">Work</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy notice</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="yr">2026</span> LINCASTLE TECHNOLOGIES. All rights reserved. · Dar es Salaam, Tanzania.</p>
+      <div class="socials">
+        <a href="https://wa.me/255743882882" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">◉</a>
+        <a href="https://github.com/lincastlelm-source" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">⌥</a>
+        <a href="mailto:luqman.s.mussa@gmail.com" title="Email" aria-label="Email">✉</a>
+      </div>
+    </div>
+  </div>
+</footer>
+'''
+
+def tail(extra=''):
+    return f'''<div class="modal" id="modal" aria-hidden="true"><div class="modal-bg" data-close></div><div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="modal-x"><button data-close aria-label="Close">×</button></div><div class="modal-body" id="mbody"></div></div></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/vendor/marked.js"></script>
+<script src="assets/vendor/purify.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/catalog.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/chat.js"></script>
+{extra}</body>
+</html>
+'''
+
+# ------------------------------------------------------------------ blocks
+def page_hero(eyebrow, title_html, intro, crumbs, image='', extra=''):
+    bc = '<li><a href="index.html">Home</a></li>' + ''.join(
+        f'<li><a href="{h}">{E(l)}</a></li>' if h else f'<li><span aria-current="page">{E(l)}</span></li>' for l, h in crumbs)
+    bg = f'<img class="ph-img" src="{E(image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' if image else ''
+    return f'''<section class="page-hero">
+  {bg}<div class="ph-shade"></div><div class="hero-lines"></div>
+  {diamond('ph-diamond')}
+  <div class="wrap ph-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol>{bc}</ol></nav>
+    <span class="eyebrow">{E(eyebrow)}</span>
+    <h1>{title_html}</h1>
+    {f'<p class="ph-intro">{intro}</p>' if intro else ''}
+    {extra}
+  </div>
+</section>
+'''
+
+def cta_band(title='Let\'s build something<br><em>worth defending.</em>', body='Tell us what you\'re working toward. Our team will design a path to get you there — securely.', service=''):
+    q = f'contact.html?service={E(service)}#quote' if service else 'contact.html#quote'
+    return f'''<section id="cta">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p>{body}</p>
+    <div class="hero-actions" style="justify-content:center;">
+      <a href="{q}" class="btn btn-white">Request a Quote →</a>
+      <a href="https://wa.me/255743882882" target="_blank" rel="noopener" class="btn btn-ghost-white">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+'''
+
+def faq_block(items, title='Frequently asked <em>questions.</em>', light=False):
+    qs = ''.join(f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{E(q)}<span class="faq-ic" aria-hidden="true"></span></summary><div class="faq-a"><p>{E(a)}</p></div></details>' for i, (q, a) in enumerate(items))
+    return f'''<section class="block faq-sec{' faq-light' if light else ''}">
+  <div class="wrap faq-grid">
+    <div class="reveal"><span class="tag">FAQ</span><h2 class="head">{title}</h2>
+      <p class="lead" style="margin-top:1.2rem">Can't find your answer? Ask the assistant in the corner or message Luqman directly on WhatsApp.</p></div>
+    <div class="faq-list reveal">{qs}</div>
+  </div>
+</section>
+'''
+
+def svc_card(s, i=None):
+    return f'''<a class="svc reveal" href="services/{s['slug']}.html">
+        <div class="svc-num">{s['num']}</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{s['icon']}</svg>
+        <h3>{E(s['title'])}</h3>
+        <p>{E(s['short'])}</p>
+        <ul>{''.join(f'<li>{E(t)}</li>' for t in s['tags'])}</ul>
+        <span class="svc-more">Learn more →</span>
+      </a>'''
+
+def services_grid(head_html=True):
+    h = '''<div class="svc-head reveal">
+      <div><span class="tag">What We Do</span><h2 class="head">Capabilities engineered<br>for what's <em>in demand.</em></h2></div>
+      <p class="lead">Eight core capabilities and four smart solutions, one delivery standard. Whatever the brief, we design it, build it, and keep it running.</p>
+    </div>''' if head_html else ''
+    return f'''<section id="services" class="block">
+  <div class="wrap">
+    {h}
+    <div class="svc-grid">{''.join(svc_card(s) for s in CORE)}</div>
+    <div class="smart-head reveal"><span class="tag">Smart Solutions</span><h3>Connected systems for homes, fleets and farms.</h3></div>
+    <div class="smart-grid">{''.join(svc_card(s) for s in SMART)}</div>
+  </div>
+</section>
+'''
+
+def work_section(limit, title=True):
+    head_html = '''<div class="work-head reveal">
+      <div><span class="tag">Selected Work</span><h2 class="head">Projects, products <em>&amp; research.</em></h2></div>
+      <p class="lead">Client engagements, our own products and lab research. Some client names are withheld under confidentiality agreements.</p>
+    </div>''' if title else ''
+    filters = '' if limit else '<div class="filters" id="filters" role="group" aria-label="Filter projects"></div>'
+    more = '<a class="more-link light" href="work.html">See all work →</a>' if limit else ''
+    return f'''<section id="work" class="block">
+  <div class="wrap">
+    {head_html}
+    {filters}
+    <div class="work-grid" id="workgrid" data-limit="{limit or 0}"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    {more}
+  </div>
+</section>
+'''
+
+def insights_section(limit):
+    return f'''<section id="insights" class="block">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div><span class="tag">Insights</span><h2 class="head">Practical advice<br><em>from the field.</em></h2></div>
+      <p class="lead">Plain-language guidance on security, data protection and smart technology for organisations across Tanzania and East Africa.</p>
+    </div>
+    <div class="post-grid" id="postgrid" data-limit="{limit or 0}"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    {'<a class="more-link" href="insights.html">All insights →</a>' if limit else ''}
+  </div>
+</section>
+'''
+
+def relink(doc, root):
+    """Prefix relative href/src values for pages living in a sub-folder."""
+    if not root:
+        return doc
+    def fix(m):
+        attr, q, val = m.group(1), m.group(2), m.group(3)
+        if re.match(r'^(https?:|mailto:|tel:|#|/|data:|javascript:)', val):
+            return m.group(0)
+        return f'{attr}={q}{root}{val}{q}'
+    doc = re.sub(r'\b(href|src)=(["\'])([^"\']*)\2', fix, doc)
+    return doc.replace('<meta name="site-root" content="./">', f'<meta name="site-root" content="{root}">')
+
+def write(path, doc, root=''):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, 'w').write(relink(doc, root))
+    print('  wrote', path)
+
+# ------------------------------------------------------------------ pages
+def home():
+    hero = sec('hero').replace('href="#contact"', 'href="contact.html#quote"')
+    about = sec('about').replace('</div>\n    <div class="about-visual', '<a class="more-link light" href="about.html" style="margin-top:.6rem">More about us →</a>\n    </div>\n    <div class="about-visual', 1)
+    body = (nav('home') + '<main id="main">\n' + hero + sec('marquee') + sec('stats') + about + services_grid()
+            + work_section(3) + insights_section(3) + cta_band() + '</main>\n' + footer())
+    write('index.html', head('LINCASTLE TECHNOLOGIES — Engineering Trust. Securing Tomorrow.',
+          'LINCASTLE TECHNOLOGIES — cybersecurity, managed IT, smart surveillance, network engineering, solar and custom electronics from Dar es Salaam, Tanzania. Founded by Luqman S. Mussa.', '') + body + tail())
+
+def about():
+    standards = ''.join(f'<span>{E(x)}</span>' for x in ['ISO/IEC 27001', 'IEC 62676', 'IEC 62443', 'Tanzania PDPA 2022', 'OWASP', 'NIST CSF'])
+    std = f'''<section class="block std-sec"><div class="wrap"><div class="reveal" style="max-width:640px"><span class="tag">Standards</span><h2 class="head">Work referenced to <em>recognised standards.</em></h2></div><div class="std-row reveal">{standards}</div></div></section>'''
+    body = (nav('about') + '<main id="main">\n'
+            + page_hero('About us', 'One standard: <em>do the work properly,</em> and own the outcome.', 'Security, infrastructure and innovation under one roof — headquartered in Dar es Salaam, serving East Africa and beyond.', [('About', '')])
+            + sec('about') + sec('founder') + sec('approach') + sec('industries') + std + cta_band() + '</main>\n' + footer())
+    write('about.html', head('About — LINCASTLE TECHNOLOGIES', 'Who we are, our founder Luqman S. Mussa, how we work and the sectors we serve.', 'about.html') + body + tail())
+
+def services_page():
+    body = (nav('services') + '<main id="main">\n'
+            + page_hero('Services', 'Everything you need to <em>build, run and protect</em> your technology.', 'Eight core capabilities and four smart solutions — each designed to work on its own and to integrate with the rest.', [('Services', '')], 'https://images.pexels.com/photos/4508751/pexels-photo-4508751.jpeg?auto=compress&cs=tinysrgb&w=1600')
+            + services_grid(head_html=False) + sec('approach') + faq_block(FAQ_COMMON, light=True) + cta_band() + '</main>\n' + footer())
+    write('services.html', head('Services — LINCASTLE TECHNOLOGIES', 'Cybersecurity, managed IT, networks, smart surveillance, IoT, software, cloud backup, advisory, solar, fleet tracking, smart homes and smart agriculture.', 'services.html') + body + tail())
+
+def service_page(s):
+    others = [o for o in SERVICES if o['slug'] != s['slug'] and o['group'] == s['group']][:3]
+    rel_post = f'<a class="side-link" href="post.html?slug={s["related_post"]}">Read: related insight →</a>' if s['related_post'] else ''
+    inc = ''.join(f'<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>{E(x)}</li>' for x in s['includes'])
+    out = ''.join(f'<div class="oc"><b>{i+1:02d}</b><span>{E(x)}</span></div>' for i, x in enumerate(s['outcomes']))
+    tags = ''.join(f'<li>{E(t)}</li>' for t in s['tags'])
+    rel = ''.join(svc_card(o) for o in others)
+    main = f'''<section class="block sd-sec">
+  <div class="wrap sd-grid">
+    <article class="sd-main">
+      <div class="reveal"><span class="tag">Overview</span><p class="sd-intro">{E(s['intro'])}</p></div>
+      <div class="reveal"><h2 class="sd-h">What's included</h2><ul class="incl">{inc}</ul></div>
+      <div class="reveal"><h2 class="sd-h">What you get</h2><div class="outcomes">{out}</div></div>
+      <div class="reveal"><h2 class="sd-h">Who it's for</h2><p class="sd-p">{E(s['audience'])}</p></div>
+    </article>
+    <aside class="sd-side">
+      <div class="side-card">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{s['icon']}</svg>
+        <h3>Talk to us about {E(s['title'].split(' & ')[0].lower())}</h3>
+        <p>Free consultation, then a clear, itemised quotation. No obligation.</p>
+        <a class="btn btn-solid" href="contact.html?service={E(s['title'])}#quote">Request a Quote →</a>
+        <a class="btn btn-line" href="https://wa.me/255743882882?text={E('Hello LINCASTLE TECHNOLOGIES, I would like to ask about ' + s['title'] + '.').replace(' ', '%20')}" target="_blank" rel="noopener">WhatsApp Luqman</a>
+        <ul class="side-tags">{tags}</ul>
+        {rel_post}
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="block rel-sec"><div class="wrap"><div class="reveal"><span class="tag">Related services</span></div><div class="svc-grid rel-grid">{rel}</div><a class="more-link" href="services.html">All services →</a></div></section>
+'''
+    body = (nav('services') + '<main id="main">\n'
+            + page_hero(('Core capability ' if s['group'] == 'core' else 'Smart solution ') + s['num'], E(s['title']), E(s['tagline']), [('Services', 'services.html'), (s['title'], '')], s['image'])
+            + main + faq_block(s['faq'] + FAQ_COMMON) + cta_band('Ready to talk about<br><em>' + E(s['title'].split(' & ')[0].lower()) + '?</em>', 'Tell us about your site and what you need. We will come back within one working day.', s['title'])
+            + '</main>\n' + footer())
+    write(f'services/{s["slug"]}.html', head(f'{s["title"]} — LINCASTLE TECHNOLOGIES', s['short'], f'services/{s["slug"]}.html') + body + tail(), root='../')
+
+def work_page():
+    body = (nav('work') + '<main id="main">\n'
+            + page_hero('Our work', 'Projects, products <em>&amp; research.</em>', 'Client engagements, our own products and lab research. Some client names are withheld under confidentiality agreements.', [('Work', '')])
+            + work_section(0, title=False) + cta_band() + '</main>\n' + footer())
+    write('work.html', head('Work — LINCASTLE TECHNOLOGIES', 'Selected projects, products and research by LINCASTLE TECHNOLOGIES.', 'work.html') + body + tail())
+
+def project_page():
+    body = (nav('work') + '<main id="main">\n'
+            + page_hero('Project', '<span id="p-title">Loading…</span>', '<span id="p-sum"></span>', [('Work', 'work.html'), ('Project', '')], '', '<div class="p-meta" id="p-meta"></div>')
+            + '''<section class="block sd-sec"><div class="wrap sd-grid">
+  <article class="sd-main"><div id="p-cover"></div><div class="metrics" id="p-metrics" hidden></div><div class="prose" id="p-body"><div class="skel"></div></div><div class="chips" id="p-tags" style="margin-top:1.6rem"></div></article>
+  <aside class="sd-side"><div class="side-card"><h3>Need something similar?</h3><p>Tell us about your site and goals — the first consultation is free.</p>
+    <a class="btn btn-solid" href="contact.html#quote">Request a Quote →</a><a class="btn btn-line" href="work.html">← All work</a></div></aside>
+</div></section>'''
+            + cta_band() + '</main>\n' + footer())
+    write('project.html', head('Project — LINCASTLE TECHNOLOGIES', 'A LINCASTLE TECHNOLOGIES project.', 'project.html') + body + tail())
+
+def insights_page():
+    body = (nav('insights') + '<main id="main">\n'
+            + page_hero('Insights', 'Practical advice <em>from the field.</em>', 'Plain-language guidance on security, data protection and smart technology.', [('Insights', '')])
+            + insights_section(0).replace('<div class="svc-head reveal">', '<div class="svc-head reveal" hidden>') + cta_band() + '</main>\n' + footer())
+    write('insights.html', head('Insights — LINCASTLE TECHNOLOGIES', 'Practical guidance on security, data protection and smart technology for organisations in Tanzania and East Africa.', 'insights.html') + body + tail())
+
+def post_page():
+    by = '<div class="byline"><img src="assets/img/founder-face.jpg" alt="" width="46" height="46"><div><b>Luqman S. Mussa</b><span id="p-meta"></span></div></div>'
+    body = (nav('insights') + '<main id="main">\n'
+            + page_hero('Insight', '<span id="p-title">Loading…</span>', '', [('Insights', 'insights.html'), ('Article', '')], '', by)
+            + '''<article class="article"><div class="prose" id="p-body"><div class="skel"></div></div>
+<div class="article-cta"><h3>Need help with this?</h3><p>Talk to LINCASTLE TECHNOLOGIES about an assessment or a project.</p><a class="btn btn-solid" href="contact.html#quote">Request a consultation →</a></div></article>'''
+            + '</main>\n' + footer())
+    write('post.html', head('Insight — LINCASTLE TECHNOLOGIES', 'Security, data protection and smart technology insights from LINCASTLE TECHNOLOGIES.', 'post.html') + body + tail())
+
+def contact_page():
+    c = sec('contact').replace('<section id="contact" class="block">', '<section id="contact" class="block">').replace('<form class="qform reveal" id="leadform" novalidate>', '<form class="qform reveal" id="leadform" novalidate><span id="quote" class="anchor"></span>')
+    c = c.replace('<span class="tag">Start a Project</span>', '<span class="tag">Get in touch</span>')
+    mp = '<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Magomeni+Mapipa+Dar+es+Salaam" target="_blank" rel="noopener">Open Magomeni Mapipa in Google Maps →</a>'
+    c = c.replace('<div class="clist" id="contacts"></div>', '<div class="clist" id="contacts"></div>\n      ' + mp)
+    body = (nav('contact') + '<main id="main">\n'
+            + page_hero('Contact', 'Tell us what you need <em>protected.</em>', 'Request a free consultation, call, or message us on WhatsApp. We reply within one working day.', [('Contact', '')])
+            + c + faq_block(FAQ_COMMON) + '</main>\n' + footer())
+    write('contact.html', head('Contact & Request a Quote — LINCASTLE TECHNOLOGIES', 'Request a free consultation or quotation from LINCASTLE TECHNOLOGIES, Magomeni Mapipa, Dar es Salaam.', 'contact.html') + body + tail())
+
+def privacy_page():
+    txt = open(os.path.join(SEC, 'privacy-body.html')).read()
+    body = (nav('') + '<main id="main">\n' + page_hero('Legal', 'Privacy <em>notice.</em>', 'How we handle the details you send us through this website.', [('Privacy', '')])
+            + f'<article class="article prose">{txt}</article>' + '</main>\n' + footer())
+    write('privacy.html', head('Privacy notice — LINCASTLE TECHNOLOGIES', 'How LINCASTLE TECHNOLOGIES handles personal data submitted through this website.', 'privacy.html') + body + tail())
+
+def notfound_page():
+    body = (nav('') + '<main id="main">\n' + page_hero('404', 'This page has <em>moved or vanished.</em>', 'Let\'s get you back on track.', [('Not found', '')], '', '<div class="hero-actions" style="margin-top:2rem"><a class="btn btn-solid" href="index.html">Go to homepage →</a><a class="btn btn-line" href="services.html">Browse services</a></div>')
+            + '</main>\n' + footer())
+    doc = head('Page not found — LINCASTLE TECHNOLOGIES', 'Page not found', '404.html') + body + tail()
+    write('404.html', doc, root='/')
+
+def catalog():
+    import json
+    data = [dict(slug=s['slug'], title=s['title'], group=s['group']) for s in SERVICES]
+    open(os.path.join(ROOT, 'assets/js/catalog.js'), 'w').write('/* generated by _build/build.py */\nwindow.LC_SERVICES = ' + json.dumps(data, ensure_ascii=False) + ';\n')
+    print('  wrote assets/js/catalog.js')
+
+if __name__ == '__main__':
+    catalog()
+    home(); about(); services_page()
+    for s in SERVICES: service_page(s)
+    work_page(); project_page(); insights_page(); post_page(); contact_page(); privacy_page(); notfound_page()
+    print('done:', 11 + len(SERVICES), 'pages')

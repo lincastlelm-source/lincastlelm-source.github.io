@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lincastlelm-source.github.io/</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/about.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/work.html</loc></url>
   <url><loc>https://lincastlelm-source.github.io/insights.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/contact.html</loc></url>
   <url><loc>https://lincastlelm-source.github.io/privacy.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/advisory-training.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/cloud-backup-recovery.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/custom-electronics-iot.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/cybersecurity.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/fleet-tracking.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/managed-it.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/network-engineering.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/smart-agriculture.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/smart-home-automation.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/smart-solar-energy.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/smart-surveillance.html</loc></url>
+  <url><loc>https://lincastlelm-source.github.io/services/software-web-automation.html</loc></url>
   <url><loc>https://lincastlelm-source.github.io/post.html?slug=pdpa-2022-what-smes-must-do</loc></url>
   <url><loc>https://lincastlelm-source.github.io/post.html?slug=cctv-mistakes-we-keep-finding</loc></url>
   <url><loc>https://lincastlelm-source.github.io/post.html?slug=sizing-solar-honestly</loc></url>

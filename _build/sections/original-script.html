@@ -1,0 +1,37 @@
+<script>
+  // nav scroll state
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e,i) => { if (e.isIntersecting) { e.target.style.transitionDelay = (i%4*0.07)+'s'; e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // count-up stats
+  const statIO = new IntersectionObserver((es) => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target.querySelector('.stat-n');
+        const txt = el.innerHTML;
+        const m = txt.match(/^(\d+)/);
+        if (m) {
+          const target = +m[1]; const suffix = txt.slice(m[1].length);
+          let n = 0; const inc = Math.max(1, Math.ceil(target/40));
+          const t = setInterval(() => { n += inc; if (n >= target){ n = target; clearInterval(t);} el.innerHTML = n + suffix; }, 22);
+        }
+        statIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('#stats .stat-cell').forEach(el => statIO.observe(el));
+
+  // mobile menu (simple toggle)
+  document.getElementById('burger').addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--ink2);padding:1.5rem 2.5rem;border-bottom:1px solid var(--border);gap:1.3rem;';
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { if (innerWidth <= 980) document.querySelector('.nav-links').style.cssText = ''; }));
+</script>

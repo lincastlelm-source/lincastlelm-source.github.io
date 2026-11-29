@@ -1,0 +1,35 @@
+<!-- CONTACT -->
+<section id="contact" class="block">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="tag">Start a Project</span>
+      <h2 class="head">Tell us what you need <em>protected.</em></h2>
+      <p class="lead" style="margin-top:1.4rem;">Share a few details and we'll come back within one working day — usually with a short call or a site visit.</p>
+      <div class="direct"><img src="assets/img/founder-face.jpg" alt="" width="58" height="58" loading="lazy"><div><b>You'll speak directly with Luqman</b><span>Founder &amp; Chief Executive</span></div></div>
+      <div class="clist" id="contacts"></div>
+    </div>
+    <form class="qform reveal" id="leadform" novalidate>
+      <h3>Request a consultation</h3>
+      <p>Free initial consultation. No obligation.</p>
+      <div class="row">
+        <div class="fld"><label for="f-name">Full name <i>*</i></label><input id="f-name" name="name" required minlength="2" maxlength="120" autocomplete="name"></div>
+        <div class="fld"><label for="f-org">Organisation</label><input id="f-org" name="organisation" maxlength="160" autocomplete="organization"></div>
+      </div>
+      <div class="row">
+        <div class="fld"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+255 …"></div>
+        <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="160" autocomplete="email"></div>
+      </div>
+      <div class="row">
+        <div class="fld"><label for="f-service">Service <i>*</i></label><select id="f-service" name="service" required></select></div>
+        <div class="fld"><label for="f-budget">Budget range</label>
+          <select id="f-budget" name="budget"><option value="">Not sure yet</option><option>Under TZS 1M</option><option>TZS 1M – 5M</option><option>TZS 5M – 20M</option><option>TZS 20M – 50M</option><option>Over TZS 50M</option></select></div>
+      </div>
+      <div class="fld"><label for="f-loc">Location / site</label><input id="f-loc" name="location" maxlength="160" placeholder="e.g. Mbezi Beach, Dar es Salaam"></div>
+      <div class="fld"><label for="f-msg">How can we help? <i>*</i></label><textarea id="f-msg" name="message" required minlength="5" maxlength="4000" placeholder="Describe the site, the problem or the outcome you want…"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" id="f-consent" required> <span>I agree that LINCASTLE TECHNOLOGIES may use these details to respond to my enquiry, in line with Tanzania's Personal Data Protection Act 2022. <a href="privacy.html" style="color:var(--crimson)">Privacy notice</a></span></label>
+      <button class="btn btn-solid" type="submit" id="f-submit">Send request →</button>
+      <div class="fmsg" id="f-msg-box" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>

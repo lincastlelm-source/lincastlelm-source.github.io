@@ -8,10 +8,11 @@
   const norm = s => ' ' + String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9+&\s]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
 
   /* ---------- knowledge base ---------- */
-  const go = (label, href) => ({ label, href });
+  const R = (document.querySelector('meta[name="site-root"]') || {}).content || './';
+  const go = (label, href) => ({ label, href: /^(https?:|#|mailto:|tel:)/.test(href) ? href : R + href });
   const ask = (label, q) => ({ label, q });
   const TALK = ask('Talk to Luqman', '__handoff__');
-  const QUOTE = go('Request a consultation', '#contact');
+  const QUOTE = go('Request a consultation', 'contact.html#quote');
   const KB = [
     { id: 'services', k: ['what do you offer', 'services you offer', 'mnatoa huduma gani', 'huduma zenu', 'what can you do', 'help me with', 'services', 'service', 'what do you do', 'capabilities', 'huduma', 'mnafanya nini', 'solutions'],
       a: `We're one firm for every layer of your technology:
@@ -20,7 +21,7 @@
         <li><b>Smart surveillance</b> — CCTV, access control, electric fencing, alarms</li>
         <li><b>Smart solutions</b> — solar, fleet tracking, smart homes, farm &amp; poultry automation, custom IoT</li>
         <li><b>Software, web &amp; automation</b>, <b>cloud &amp; backup</b>, <b>advisory &amp; training</b></li></ul>`,
-      chips: [ask('Cybersecurity', 'cybersecurity'), ask('CCTV', 'cctv'), ask('Solar', 'solar'), ask('Fleet tracking', 'fleet tracking'), go('See all capabilities', '#services')] },
+      chips: [ask('Cybersecurity', 'cybersecurity'), ask('CCTV', 'cctv'), ask('Solar', 'solar'), ask('Fleet tracking', 'fleet tracking'), go('See all services', 'services.html')] },
     { id: 'price', k: ['bei gani', 'ni shilingi ngapi', 'kiasi gani', 'ngapi', 'gharama zenu', 'rate', 'rates', 'charges', 'discount', 'payment', 'price', 'pricing', 'cost', 'how much', 'charge', 'fee', 'fees', 'quote', 'quotation', 'bei', 'gharama', 'shilingi', 'tzs', 'budget', 'affordable', 'cheap', 'expensive'],
       a: 'Every project is priced to your site and needs, so we don\'t publish a fixed price list. The <b>first consultation is free</b>: we assess what you need and send a clear, itemised quotation — no obligation. Smaller fixed-scope packages (like a security policy pack) are also available.',
       chips: [QUOTE, ask('What happens next?', 'how do you work'), TALK] },
@@ -77,7 +78,7 @@
       chips: [TALK, QUOTE] },
     { id: 'who', k: ['who are you', 'about', 'company', 'lincastle', 'founder', 'owner', 'luqman', 'experience', 'qualified', 'certified', 'team'],
       a: 'LINCASTLE TECHNOLOGIES is a multidisciplinary technology firm in Dar es Salaam, founded and led by <b>Luqman S. Mussa</b> — MSc Information Security (First Class) with 9+ years in ICT, infrastructure and information security. He leads engagements personally.',
-      chips: [go('Meet the founder', '#founder'), TALK] },
+      chips: [go('Meet the founder', 'about.html#founder'), TALK] },
     { id: 'thanks', k: ['thanks', 'thank you', 'thank u', 'thanx', 'thx', 'tnx', 'ty', 'asante', 'ahsante', 'asanteni', 'nashukuru', 'shukran', 'shukrani', 'merci', 'gracias', 'obrigado', 'obrigada', 'danke', 'grazie', 'great', 'ok thanks', 'cool', 'sawa', 'poa', 'nice', 'awesome', 'perfect'],
       a: 'Karibu sana! Anything else I can help with?',
       chips: [ask('Services', 'what services do you offer'), TALK] },
