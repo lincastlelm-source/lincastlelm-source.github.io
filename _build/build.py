@@ -25,6 +25,24 @@ SMART = [s for s in SERVICES if s['group'] == 'smart']
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">')
 
+
+SOCIAL = [
+  ('LinkedIn','https://www.linkedin.com/company/lincastle-technologies/','<path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/>'),
+  ('Facebook','https://www.facebook.com/profile.php?id=61596953136377','<path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/>'),
+  ('Instagram','https://www.instagram.com/lincastle_technologies/','<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>'),
+  ('X','https://x.com/lincastletechn','<path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/>'),
+  ('WhatsApp','https://wa.me/255743882882','<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M9 8.2c.3-.4.6-.4.9-.4l.6.1 1 2.2-.6.9c.5 1 1.3 1.8 2.3 2.3l.9-.6 2.2 1-.1.6c0 .3 0 .6-.4.9-1.6 1.4-6.4-2.4-6.8-5-.1-.9-.1-1.6 0-2z"/>'),
+  ('Email','mailto:luqman.s.mussa@gmail.com','<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g>'),
+]
+def socials(cls='socials'):
+    out=[]
+    for n,u,p in SOCIAL:
+        ext='' if u.startswith('mailto:') else ' target="_blank" rel="noopener"'
+        out.append(f'<a href="{u}"{ext} title="{n}" aria-label="{n}"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">{p}</svg></a>')
+    return f'<div class="{cls}">'+''.join(out)+'</div>'
+
+ORG_LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LINCASTLE TECHNOLOGIES","url":"https://lincastlelm-source.github.io/","logo":"https://lincastlelm-source.github.io/assets/img/og.png","telephone":"+255743882882","email":"luqman.s.mussa@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":['+','.join('"%s"'%u for n,u,p in SOCIAL if u.startswith('https://www.') or u.startswith('https://x.'))+']}</script>'
+
 def head(title, desc, path, extra=''):
     url = SITE + path
     return f'''<!DOCTYPE html>
@@ -47,6 +65,7 @@ def head(title, desc, path, extra=''):
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/upgrade.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+{ORG_LD}
 {extra}</head>
 <body data-page="{E(path or 'index.html')}">
 <a class="skip" href="#main">Skip to content</a>
@@ -106,11 +125,7 @@ def footer():
     </div>
     <div class="foot-bottom">
       <p>© <span id="yr">2026</span> LINCASTLE TECHNOLOGIES. All rights reserved. · Dar es Salaam, Tanzania.</p>
-      <div class="socials">
-        <a href="https://wa.me/255743882882" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">◉</a>
-        <a href="https://github.com/lincastlelm-source" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">⌥</a>
-        <a href="mailto:luqman.s.mussa@gmail.com" title="Email" aria-label="Email">✉</a>
-      </div>
+      {socials()}
     </div>
   </div>
 </footer>
@@ -342,7 +357,7 @@ def contact_page():
     c = sec('contact').replace('<section id="contact" class="block">', '<section id="contact" class="block">').replace('<form class="qform reveal" id="leadform" novalidate>', '<form class="qform reveal" id="leadform" novalidate><span id="quote" class="anchor"></span>')
     c = c.replace('<span class="tag">Start a Project</span>', '<span class="tag">Get in touch</span>')
     mp = '<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Magomeni+Mapipa+Dar+es+Salaam" target="_blank" rel="noopener">Open Magomeni Mapipa in Google Maps →</a>'
-    c = c.replace('<div class="clist" id="contacts"></div>', '<div class="clist" id="contacts"></div>\n      ' + mp)
+    c = c.replace('<div class="clist" id="contacts"></div>', '<div class="clist" id="contacts"></div>\n      ' + mp + '\n      <div class="follow"><h5>Follow us</h5>' + socials() + '</div>')
     body = (nav('contact') + '<main id="main">\n'
             + page_hero('Contact', 'Tell us what you need <em>protected.</em>', 'Request a free consultation, call, or message us on WhatsApp. We reply within one working day.', [('Contact', '')])
             + c + faq_block(FAQ_COMMON) + '</main>\n' + footer())

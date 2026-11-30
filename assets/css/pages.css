@@ -140,3 +140,6 @@ a.svc:hover .svc-more{text-decoration:underline}
 .qform{scroll-margin-top:110px}
 #founder,#quote{scroll-margin-top:90px}
 @media (max-width:980px){nav.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ink2)}}
+.socials a svg{display:block}
+.follow{margin-top:1.6rem}
+.follow h5{font-family:var(--sans,inherit);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem;font-weight:600}
