@@ -55,7 +55,7 @@ SW = {
         includes=['Utafiti wa eneo na mpango wa kamera', 'Ufungaji wa kamera za IP na NVR', 'Kuangalia kamera kwenye simu',
                   'Udhibiti wa milango kwa kadi au alama za vidole', 'Kengele za uvamizi na sensa', 'Ukaguzi wa mifumo ya CCTV iliyopo'],
         audience='Nyumba, maduka, ofisi, shule, hoteli, maghala, viwanda na majengo ya biashara.',
-        faq=[("Naweza kuangalia CCTV kwenye simu?", "Ndiyo. Tunaweka mfumo ili uangalie kamera zako moja kwa moja na kurudia kumbukumbu kwenye simu yako, kwa nenosiri imara na usalama wa mtandao."),
+        faq=[("Naweza kuangalia CCTV kwenye simu?", "Ndiyo. Tunaweka mfumo ili uangalie kamera zako moja kwa moja na kurudia kumbukumbu kwenye simu yako, kwa neno la siri imara na usalama wa mtandao."),
              ("Kumbukumbu za kamera zinakaa siku ngapi?", "Inategemea idadi ya kamera na ukubwa wa diski. Tunapanga diski kulingana na siku unazohitaji, kwa kawaida siku 14 hadi 30.")]),
     'custom-electronics-iot': dict(
         title='Vifaa vya Kielektroniki na IoT',
