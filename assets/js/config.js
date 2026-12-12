@@ -16,7 +16,7 @@ window.LINCASTLE_CONFIG = {
     phone: "+255 743 882 882",
     phoneHref: "tel:+255743882882",
     whatsapp: "https://wa.me/255743882882",
-    email: "luqman.s.mussa@gmail.com",
+    email: "info@lincastle-technologies.co.tz",
     office: "Magomeni Mapipa, Dar es Salaam, Tanzania",
     hours: "Mon – Sat · 08:00 – 18:00 EAT"
   }
