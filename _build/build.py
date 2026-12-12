@@ -59,6 +59,7 @@ def socials(cls='socials'):
         out.append(f'<a href="{u}"{ext} title="{n}" aria-label="{n}"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">{p}</svg></a>')
     return f'<div class="{cls}">'+''.join(out)+'</div>'
 
+MAP_URL = 'https://www.google.com/maps/search/?api=1&query=-6.8069394,39.2595406'
 _SAME = [u for n, u, p in SOCIAL if u.startswith('https://') and 'wa.me' not in u]
 ORG = {
   "@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE + "#business",
@@ -66,8 +67,10 @@ ORG = {
   "description": "Cybersecurity, CCTV and access control, managed IT, networking, solar, IoT and software services in Dar es Salaam, Tanzania.",
   "url": SITE, "logo": SITE + "assets/img/og.png", "image": SITE + "assets/img/og.png",
   "telephone": "+255743882882", "email": "info@lincastle-technologies.co.tz", "priceRange": "$$",
-  "address": {"@type": "PostalAddress", "streetAddress": "Magomeni Mapipa", "addressLocality": "Dar es Salaam",
+  "address": {"@type": "PostalAddress", "streetAddress": "Outbound Road, Magomeni Mapipa (near DAWASA Magomeni)", "addressLocality": "Dar es Salaam",
               "addressRegion": "Dar es Salaam", "addressCountry": "TZ"},
+  "geo": {"@type": "GeoCoordinates", "latitude": -6.8069394, "longitude": 39.2595406},
+  "hasMap": MAP_URL,
   "areaServed": [{"@type": "City", "name": "Dar es Salaam"}, {"@type": "Country", "name": "Tanzania"}, {"@type": "Place", "name": "East Africa"}],
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "18:00"}],
@@ -157,7 +160,7 @@ def footer():
         <a href="tel:+255743882882">+255 743 882 882</a>
         <a href="https://wa.me/255743882882" target="_blank" rel="noopener">WhatsApp</a>
         <a href="mailto:info@lincastle-technologies.co.tz">info@lincastle-technologies.co.tz</a>
-        <span class="plain">Magomeni Mapipa, Dar es Salaam</span>
+        <a href="{E(MAP_URL)}" target="_blank" rel="noopener">Outbound Rd, Magomeni Mapipa, Dar es Salaam</a>
       </div>
       <div class="foot-col"><h5>Company</h5>
         <a href="about.html">About</a><a href="about.html#founder">Founder</a><a href="work.html">Work</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy notice</a>
@@ -402,7 +405,7 @@ def post_page():
 def contact_page():
     c = sec('contact').replace('<section id="contact" class="block">', '<section id="contact" class="block">').replace('<form class="qform reveal" id="leadform" novalidate>', '<form class="qform reveal" id="leadform" novalidate><span id="quote" class="anchor"></span>')
     c = c.replace('<span class="tag">Start a Project</span>', '<span class="tag">Get in touch</span>')
-    mp = '<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Magomeni+Mapipa+Dar+es+Salaam" target="_blank" rel="noopener">Open Magomeni Mapipa in Google Maps →</a>'
+    mp = f'<a class="map-link" href="{E(MAP_URL)}" target="_blank" rel="noopener">Find our office on Google Maps (Outbound Road, Magomeni Mapipa) →</a>'
     c = c.replace('<div class="clist" id="contacts"></div>', '<div class="clist" id="contacts"></div>\n      ' + mp + '\n      <div class="follow"><h5>Follow us</h5>' + socials() + '</div>')
     body = (nav('contact') + '<main id="main">\n'
             + page_hero('Contact', 'Tell us what you need <em>protected.</em>', 'Request a free consultation, call, or message us on WhatsApp. We reply within one working day.', [('Contact', '')])
