@@ -169,6 +169,13 @@
     });
   }
 
+  /* ---------- language switch: slide the knob, then go ---------- */
+  document.querySelectorAll('.lang-switch').forEach(sw => sw.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); sw.classList.add('go');
+    setTimeout(() => { location.href = sw.href; }, 380);
+  }));
+
   /* ---------- FAQ: one open at a time ---------- */
   $$('.faq-list').forEach(list => list.addEventListener('toggle', e => {
     if (e.target.open) $$('details', list).forEach(d => { if (d !== e.target) d.open = false; });

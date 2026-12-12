@@ -116,13 +116,13 @@ def head(title, desc, path, extra='', og_type='website', image='', lang='en'):
 '''
 
 def lang_toggle(lang, alt):
-    """EN | SW pill. `alt` is the same page in the other language (root-relative)."""
-    def opt(code, label, href):
-        if code == lang:
-            return f'<span class="lt-opt on" aria-current="true" lang="{code}">{label}</span>'
-        return f'<a class="lt-opt" href="{href}" hreflang="{code}" lang="{code}" title="{"Soma kwa Kiswahili" if code == "sw" else "Read in English"}">{label}</a>'
-    return (f'<div class="lang-toggle{" is-sw" if lang == "sw" else ""}" role="group" aria-label="Language / Lugha">'
-            f'<span class="lt-thumb" aria-hidden="true"></span>{opt("en", "EN", alt)}{opt("sw", "SW", alt)}</div>')
+    """EN ( o ) SW switch. The knob sits on the active language; clicking slides it, then opens `alt`."""
+    to = 'en' if lang == 'sw' else 'sw'
+    label = 'Read in English' if to == 'en' else 'Soma kwa Kiswahili'
+    return (f'<a class="lang-switch{" is-sw" if lang == "sw" else ""}" href="{alt}" hreflang="{to}" aria-label="{label}" title="{label}">'
+            f'<span class="ls-lbl ls-en" lang="en">EN</span>'
+            f'<span class="ls-track" aria-hidden="true"><span class="ls-knob"><span class="ls-shine"></span></span></span>'
+            f'<span class="ls-lbl ls-sw" lang="sw">SW</span></a>')
 
 def nav(active, lang='en', alt='sw/index.html'):
     def a(href, label, key):
