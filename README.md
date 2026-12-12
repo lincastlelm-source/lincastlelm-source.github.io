@@ -1,6 +1,6 @@
 # LINCASTLE TECHNOLOGIES — website
 
-Live at **https://lincastlelm-source.github.io/** (GitHub Pages, `main` branch).
+Live at **https://lincastle-technologies.co.tz/** (GitHub Pages, `main` branch).
 
 The original design, red diamond L logo, wordmark and sections are unchanged. The upgrade adds:
 

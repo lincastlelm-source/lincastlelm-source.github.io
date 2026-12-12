@@ -12,7 +12,7 @@ from brushL import brush, diamond
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEC = os.path.join(os.path.dirname(__file__), 'sections')
-SITE = 'https://lincastlelm-source.github.io/'
+SITE = 'https://lincastle-technologies.co.tz/'
 E = html.escape
 
 def sec(name):
@@ -33,7 +33,7 @@ SOCIAL = [
   ('X','https://x.com/lincastletechn','<path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/>'),
   ('TikTok','https://www.tiktok.com/@lincastletechnologies','<path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.2c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.5-2.6 5.7-5.8 5.7A5.6 5.6 0 0 1 5.2 15c0-3.5 3-6 6.6-5.5v3.3c-1.6-.4-3.3.6-3.3 2.2 0 1.4 1.1 2.4 2.4 2.4 1.5 0 2.4-1 2.4-2.8V3z"/>'),
   ('WhatsApp','https://wa.me/255743882882','<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path fill="currentColor" d="M9 8.2c.3-.4.6-.4.9-.4l.6.1 1 2.2-.6.9c.5 1 1.3 1.8 2.3 2.3l.9-.6 2.2 1-.1.6c0 .3 0 .6-.4.9-1.6 1.4-6.4-2.4-6.8-5-.1-.9-.1-1.6 0-2z"/>'),
-  ('Email','mailto:luqman.s.mussa@gmail.com','<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g>'),
+  ('Email','mailto:info@lincastle-technologies.co.tz','<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g>'),
 ]
 def socials(cls='socials'):
     out=[]
@@ -42,7 +42,7 @@ def socials(cls='socials'):
         out.append(f'<a href="{u}"{ext} title="{n}" aria-label="{n}"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">{p}</svg></a>')
     return f'<div class="{cls}">'+''.join(out)+'</div>'
 
-ORG_LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LINCASTLE TECHNOLOGIES","url":"https://lincastlelm-source.github.io/","logo":"https://lincastlelm-source.github.io/assets/img/og.png","telephone":"+255743882882","email":"luqman.s.mussa@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":['+','.join('"%s"'%u for n,u,p in SOCIAL if u.startswith('https://') and 'wa.me' not in u)+']}</script>'
+ORG_LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LINCASTLE TECHNOLOGIES","url":"https://lincastle-technologies.co.tz/","logo":"https://lincastle-technologies.co.tz/assets/img/og.png","telephone":"+255743882882","email":"info@lincastle-technologies.co.tz","address":{"@type":"PostalAddress","addressLocality":"Dar es Salaam","addressCountry":"TZ"},"sameAs":['+','.join('"%s"'%u for n,u,p in SOCIAL if u.startswith('https://') and 'wa.me' not in u)+']}</script>'
 
 def head(title, desc, path, extra=''):
     url = SITE + path
@@ -117,7 +117,7 @@ def footer():
       <div class="foot-col"><h5>Contact</h5>
         <a href="tel:+255743882882">+255 743 882 882</a>
         <a href="https://wa.me/255743882882" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:luqman.s.mussa@gmail.com">luqman.s.mussa@gmail.com</a>
+        <a href="mailto:info@lincastle-technologies.co.tz">info@lincastle-technologies.co.tz</a>
         <span class="plain">Magomeni Mapipa, Dar es Salaam</span>
       </div>
       <div class="foot-col"><h5>Company</h5>
