@@ -8,6 +8,7 @@ _build/services.py and _build/sections/*.html, never in the generated pages.
 import datetime, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from services import SERVICES, FAQ_COMMON
+from services_sw import SW, HUB as SW_HUB, FAQ_COMMON_SW
 from brushL import brush, diamond
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -82,11 +83,11 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 ORG_LD = ld(ORG)
 
-def head(title, desc, path, extra='', og_type='website', image=''):
+def head(title, desc, path, extra='', og_type='website', image='', lang='en'):
     url = SITE + path
     image = image or SITE + 'assets/img/og.png'
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -97,7 +98,7 @@ def head(title, desc, path, extra='', og_type='website', image=''):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="LINCASTLE TECHNOLOGIES">
-<meta property="og:locale" content="en_TZ">
+<meta property="og:locale" content="{'sw_TZ' if lang == 'sw' else 'en_TZ'}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
@@ -163,7 +164,7 @@ def footer():
         <a href="{E(MAP_URL)}" target="_blank" rel="noopener">Outbound Rd, Magomeni Mapipa, Dar es Salaam</a>
       </div>
       <div class="foot-col"><h5>Company</h5>
-        <a href="about.html">About</a><a href="about.html#founder">Founder</a><a href="work.html">Work</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy notice</a>
+        <a href="about.html">About</a><a href="about.html#founder">Founder</a><a href="work.html">Work</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a><a href="sw/index.html" hreflang="sw">Kiswahili</a><a href="privacy.html">Privacy notice</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -352,6 +353,7 @@ def service_page(s):
         <a class="btn btn-line" href="https://wa.me/255743882882?text={E('Hello LINCASTLE TECHNOLOGIES, I would like to ask about ' + s['title'] + '.').replace(' ', '%20')}" target="_blank" rel="noopener">WhatsApp Luqman</a>
         <ul class="side-tags">{tags}</ul>
         {rel_post}
+        <a class="side-link" href="sw/{s['slug']}.html" hreflang="sw" lang="sw">Soma kwa Kiswahili →</a>
       </div>
     </aside>
   </div>
@@ -368,7 +370,7 @@ def service_page(s):
                  "areaServed": [{"@type": "City", "name": "Dar es Salaam"}, {"@type": "Country", "name": "Tanzania"}]})
     title = SEO_TITLES.get(s['slug'], s['title'] + ' in Dar es Salaam') + ' | LINCASTLE TECHNOLOGIES'
     desc = s['short'] if 'Dar es Salaam' in s['short'] else s['short'].rstrip('.') + '. Serving Dar es Salaam and all of Tanzania.'
-    write(path, head(title, desc, path, svc_ld, image=s['image'] if s['image'].startswith('http') else '') + body + tail(), root='../')
+    write(path, head(title, desc, path, svc_ld + hreflang(s['slug']), image=s['image'] if s['image'].startswith('http') else '') + body + tail(), root='../')
 
 def work_page():
     body = (nav('work') + '<main id="main">\n'
@@ -574,6 +576,7 @@ def sitemap(posts, projects):
     urls = [('', 'weekly', '1.0'), ('services.html', 'monthly', '0.9'), ('contact.html', 'monthly', '0.8'), ('about.html', 'monthly', '0.7'),
             ('work.html', 'monthly', '0.7'), ('insights.html', 'weekly', '0.7')]
     urls += [(f'services/{s["slug"]}.html', 'monthly', '0.9') for s in SERVICES]
+    urls += [('sw/index.html', 'monthly', '0.8')] + [(f'sw/{s["slug"]}.html', 'monthly', '0.8') for s in SERVICES if s['slug'] in SW]
     urls += [(f'insights/{p["slug"]}.html', 'monthly', '0.6') for p in posts]
     urls += [(f'work/{p["slug"]}.html', 'yearly', '0.6') for p in projects]
     urls += [('privacy.html', 'yearly', '0.2')]
@@ -589,14 +592,106 @@ def catalog():
 
 STATIC = {'posts': set(), 'projects': set()}
 
+# ------------------------------------------------------------------ Kiswahili
+def hreflang(slug):
+    """Alternate-language links between services/<slug>.html and sw/<slug>.html."""
+    if slug and slug not in SW:
+        return ''
+    en = SITE + (f'services/{slug}.html' if slug else 'services.html')
+    sw = SITE + (f'sw/{slug}.html' if slug else 'sw/index.html')
+    return (f'\n<link rel="alternate" hreflang="en" href="{en}">\n<link rel="alternate" hreflang="sw" href="{sw}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{en}">\n')
+
+def sw_text(doc):
+    """Translate the few English strings that shared blocks carry."""
+    for a, b in [('Request a Quote →', 'Omba Nukuu ya Bei →'), ('Chat on WhatsApp', 'Ongea nasi WhatsApp'),
+                 ('Frequently asked <em>questions.</em>', 'Maswali <em>yanayoulizwa mara kwa mara.</em>'),
+                 ("Can't find your answer? Ask the assistant in the corner or message Luqman directly on WhatsApp.",
+                  'Hujapata jibu lako? Tuma ujumbe WhatsApp au piga +255 743 882 882.'),
+                 ('<li><a href="index.html">Home</a></li>', '<li><a href="index.html">Mwanzo</a></li>'),
+                 ('Learn more →', 'Soma zaidi →')]:
+        doc = doc.replace(a, b)
+    return doc
+
+def sw_card(s):
+    t = SW[s['slug']]
+    return f'''<a class="svc reveal" href="sw/{s['slug']}.html">
+        <div class="svc-num">{s['num']}</div>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{s['icon']}</svg>
+        <h3>{E(t['title'])}</h3>
+        <p>{E(t['short'])}</p>
+        <span class="svc-more">Soma zaidi →</span>
+      </a>'''
+
+def sw_cta(title, service=''):
+    return cta_band(title, 'Tuambie unachohitaji. Tutakujibu ndani ya siku moja ya kazi. Ofisi: Outbound Road, Magomeni Mapipa, Dar es Salaam.', service)
+
+def sw_hub():
+    core = ''.join(sw_card(s) for s in CORE if s['slug'] in SW)
+    smart = ''.join(sw_card(s) for s in SMART if s['slug'] in SW)
+    grid = f'''<section id="services" class="block"><div class="wrap">
+    <div class="svc-grid">{core}</div>
+    <div class="smart-head reveal"><span class="tag">Suluhisho janja</span><h3>Mifumo janja kwa nyumba, magari na mashamba.</h3></div>
+    <div class="smart-grid">{smart}</div>
+    <p class="lead" style="margin-top:2rem"><a href="services.html" hreflang="en" lang="en">Read in English →</a></p>
+  </div></section>
+'''
+    body = (nav('services') + '<main id="main" lang="sw">\n'
+            + page_hero('Huduma zetu', SW_HUB['h1'], E(SW_HUB['intro']), [('Huduma', '')])
+            + grid + faq_block(FAQ_COMMON_SW, light=True) + sw_cta('Tujenge kitu<br><em>kinachodumu.</em>') + '</main>\n' + footer())
+    doc = head(SW_HUB['title'] + ' | LINCASTLE TECHNOLOGIES', SW_HUB['desc'], 'sw/index.html', hreflang(''), lang='sw') + body + tail()
+    write('sw/index.html', sw_text(doc), root='../')
+
+def sw_service_page(s):
+    t = SW[s['slug']]
+    inc = ''.join(f'<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>{E(x)}</li>' for x in t['includes'])
+    rel = [o for o in SERVICES if o['slug'] != s['slug'] and o['group'] == s['group'] and o['slug'] in SW][:3]
+    others = ''.join(sw_card(o) for o in rel)
+    wa = ('Habari LINCASTLE TECHNOLOGIES, naomba maelezo kuhusu ' + t['title'] + '.').replace(' ', '%20')
+    main = f'''<section class="block sd-sec">
+  <div class="wrap sd-grid">
+    <article class="sd-main">
+      <div class="reveal"><span class="tag">Maelezo</span><p class="sd-intro">{E(t['intro'])}</p></div>
+      <div class="reveal"><h2 class="sd-h">Tunachofanya</h2><ul class="incl">{inc}</ul></div>
+      <div class="reveal"><h2 class="sd-h">Inamfaa nani</h2><p class="sd-p">{E(t['audience'])}</p></div>
+    </article>
+    <aside class="sd-side">
+      <div class="side-card">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">{s['icon']}</svg>
+        <h3>Ongea nasi kuhusu {E(t['title'].lower())}</h3>
+        <p>Ushauri wa awali ni bure, kisha unapata nukuu ya bei iliyo wazi. Hakuna lazima.</p>
+        <a class="btn btn-solid" href="contact.html?service={E(s['title'])}#quote">Omba Nukuu ya Bei →</a>
+        <a class="btn btn-line" href="https://wa.me/255743882882?text={E(wa)}" target="_blank" rel="noopener">WhatsApp: +255 743 882 882</a>
+        <a class="side-link" href="services/{s['slug']}.html" hreflang="en" lang="en">Read in English →</a>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="block rel-sec"><div class="wrap"><div class="reveal"><span class="tag">Huduma nyingine</span></div><div class="svc-grid rel-grid">{others}</div><a class="more-link" href="sw/index.html">Huduma zote →</a></div></section>
+'''
+    body = (nav('services') + '<main id="main" lang="sw">\n'
+            + page_hero('Huduma ' + s['num'], E(t['title']), '', [('Huduma', 'sw/index.html'), (t['title'], '')], s['image'])
+            + main + faq_block(t['faq'] + FAQ_COMMON_SW) + sw_cta('Uko tayari<br><em>kuanza?</em>', s['title']) + '</main>\n' + footer())
+    path = f'sw/{s["slug"]}.html'
+    svc_ld = ld({"@context": "https://schema.org", "@type": "Service", "name": t['title'], "serviceType": s['title'], "inLanguage": "sw",
+                 "description": t['short'], "url": SITE + path, "provider": {"@id": SITE + "#business"},
+                 "areaServed": [{"@type": "City", "name": "Dar es Salaam"}, {"@type": "Country", "name": "Tanzania"}]})
+    desc = t['short'].rstrip('.') + '. LINCASTLE TECHNOLOGIES, Magomeni Mapipa, Dar es Salaam. Piga au WhatsApp +255 743 882 882.'
+    doc = head(t['seo'] + ' | LINCASTLE TECHNOLOGIES', desc, path, svc_ld + hreflang(s['slug']),
+               image=s['image'] if s['image'].startswith('http') else '', lang='sw') + body + tail()
+    write(path, sw_text(doc), root='../')
+
 if __name__ == '__main__':
     POSTS, PROJECTS = load_content()
     STATIC['posts'] = {p['slug'] for p in POSTS}; STATIC['projects'] = {p['slug'] for p in PROJECTS}
     catalog()
     home(); about(); services_page()
     for s in SERVICES: service_page(s)
+    sw_hub()
+    for s in SERVICES:
+        if s['slug'] in SW: sw_service_page(s)
     work_page(); project_page(); insights_page(); post_page(); contact_page(); privacy_page(); notfound_page()
     for p in POSTS: post_static(p)
     for p in PROJECTS: project_static(p)
     sitemap(POSTS, PROJECTS)
-    print('done:', 11 + len(SERVICES) + len(POSTS) + len(PROJECTS), 'pages')
+    print('done:', 12 + len(SERVICES) + len(SW) + len(POSTS) + len(PROJECTS), 'pages')
