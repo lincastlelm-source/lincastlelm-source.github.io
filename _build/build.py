@@ -115,7 +115,16 @@ def head(title, desc, path, extra='', og_type='website', image='', lang='en'):
 <a class="skip" href="#main">Skip to content</a>
 '''
 
-def nav(active):
+def lang_toggle(lang, alt):
+    """EN | SW pill. `alt` is the same page in the other language (root-relative)."""
+    def opt(code, label, href):
+        if code == lang:
+            return f'<span class="lt-opt on" aria-current="true" lang="{code}">{label}</span>'
+        return f'<a class="lt-opt" href="{href}" hreflang="{code}" lang="{code}" title="{"Soma kwa Kiswahili" if code == "sw" else "Read in English"}">{label}</a>'
+    return (f'<div class="lang-toggle{" is-sw" if lang == "sw" else ""}" role="group" aria-label="Language / Lugha">'
+            f'<span class="lt-thumb" aria-hidden="true"></span>{opt("en", "EN", alt)}{opt("sw", "SW", alt)}</div>')
+
+def nav(active, lang='en', alt='sw/index.html'):
     def a(href, label, key):
         cur = ' aria-current="page" class="on"' if key == active else ''
         return f'<a href="{href}"{cur}>{label}</a>'
@@ -140,9 +149,11 @@ def nav(active):
       <li>{a('work.html', 'Work', 'work')}</li>
       <li>{a('insights.html', 'Insights', 'insights')}</li>
       <li>{a('contact.html', 'Contact', 'contact')}</li>
+      <li class="lt-li">{lang_toggle(lang, alt)}</li>
       <li><a href="contact.html#quote" class="nav-cta">Request a Quote</a></li>
     </ul>
   </div>
+  <div class="lt-mobile">{lang_toggle(lang, alt)}</div>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navpanel"><span></span><span></span><span></span></button>
 </nav>
 '''
@@ -324,7 +335,7 @@ def about():
     write('about.html', head('About Us | LINCASTLE TECHNOLOGIES, Dar es Salaam', 'LINCASTLE TECHNOLOGIES is a Tanzanian technology firm in Dar es Salaam founded by Luqman S. Mussa (MSc Information Security). Who we are, how we work and the sectors we serve.', 'about.html') + body + tail())
 
 def services_page():
-    body = (nav('services') + '<main id="main">\n'
+    body = (nav('services', alt='sw/index.html') + '<main id="main">\n'
             + page_hero('Services', 'Everything you need to <em>build, run and protect</em> your technology.', 'Eight core capabilities and four smart solutions — each designed to work on its own and to integrate with the rest.', [('Services', '')], 'https://images.pexels.com/photos/4508751/pexels-photo-4508751.jpeg?auto=compress&cs=tinysrgb&w=1600')
             + services_grid(head_html=False) + sec('approach') + faq_block(FAQ_COMMON, light=True) + cta_band() + '</main>\n' + footer())
     write('services.html', head('IT, Security & CCTV Services in Dar es Salaam | LINCASTLE TECHNOLOGIES', 'Cybersecurity, managed IT, networking, CCTV and access control, IoT, software, cloud backup, solar, fleet tracking, smart homes and smart agriculture across Dar es Salaam and Tanzania.', 'services.html') + body + tail())
@@ -360,7 +371,7 @@ def service_page(s):
 </section>
 <section class="block rel-sec"><div class="wrap"><div class="reveal"><span class="tag">Related services</span></div><div class="svc-grid rel-grid">{rel}</div><a class="more-link" href="services.html">All services →</a></div></section>
 '''
-    body = (nav('services') + '<main id="main">\n'
+    body = (nav('services', alt=f'sw/{s["slug"]}.html' if s['slug'] in SW else 'sw/index.html') + '<main id="main">\n'
             + page_hero(('Core capability ' if s['group'] == 'core' else 'Smart solution ') + s['num'], E(s['title']), E(s['tagline']), [('Services', 'services.html'), (s['title'], '')], s['image'])
             + main + faq_block(s['faq'] + FAQ_COMMON) + cta_band('Ready to talk about<br><em>' + E(s['title'].split(' & ')[0].lower()) + '?</em>', 'Tell us about your site and what you need. We will come back within one working day.', s['title'])
             + '</main>\n' + footer())
@@ -636,7 +647,7 @@ def sw_hub():
     <p class="lead" style="margin-top:2rem"><a href="services.html" hreflang="en" lang="en">Read in English →</a></p>
   </div></section>
 '''
-    body = (nav('services') + '<main id="main" lang="sw">\n'
+    body = (nav('services', 'sw', 'services.html') + '<main id="main" lang="sw">\n'
             + page_hero('Huduma zetu', SW_HUB['h1'], E(SW_HUB['intro']), [('Huduma', '')])
             + grid + faq_block(FAQ_COMMON_SW, light=True) + sw_cta('Tujenge kitu<br><em>kinachodumu.</em>') + '</main>\n' + footer())
     doc = head(SW_HUB['title'] + ' | LINCASTLE TECHNOLOGIES', SW_HUB['desc'], 'sw/index.html', hreflang(''), lang='sw') + body + tail()
@@ -669,7 +680,7 @@ def sw_service_page(s):
 </section>
 <section class="block rel-sec"><div class="wrap"><div class="reveal"><span class="tag">Huduma nyingine</span></div><div class="svc-grid rel-grid">{others}</div><a class="more-link" href="sw/index.html">Huduma zote →</a></div></section>
 '''
-    body = (nav('services') + '<main id="main" lang="sw">\n'
+    body = (nav('services', 'sw', f'services/{s["slug"]}.html') + '<main id="main" lang="sw">\n'
             + page_hero('Huduma ' + s['num'], E(t['title']), '', [('Huduma', 'sw/index.html'), (t['title'], '')], s['image'])
             + main + faq_block(t['faq'] + FAQ_COMMON_SW) + sw_cta('Uko tayari<br><em>kuanza?</em>', s['title']) + '</main>\n' + footer())
     path = f'sw/{s["slug"]}.html'
