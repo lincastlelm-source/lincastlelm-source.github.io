@@ -17,7 +17,7 @@ window.LINCASTLE_CONFIG = {
     phoneHref: "tel:+255743882882",
     whatsapp: "https://wa.me/255743882882",
     email: "info@lincastle-technologies.co.tz",
-    office: "Magomeni Mapipa, Dar es Salaam, Tanzania",
+    office: "Outbound Road, Magomeni Mapipa, Dar es Salaam, Tanzania",
     hours: "Mon – Sat · 08:00 – 18:00 EAT"
   }
 };
