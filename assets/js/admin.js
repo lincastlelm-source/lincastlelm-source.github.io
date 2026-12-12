@@ -183,7 +183,7 @@
   function editor(table, r){
     const P = table === 'projects', isNew = !r.id;
     V(`<div class="top"><div><button class="link" id="back">← ${P ? 'Projects' : 'Insights'}</button><h1>${isNew ? (P ? 'New project' : 'New article') : esc(r.title)}</h1></div>
-      <div class="acts">${!isNew ? `<a class="btn ghost" target="_blank" rel="noopener" href="../${P ? '#project/' + esc(r.slug) : 'post.html?slug=' + esc(r.slug)}">View on site</a><button class="btn danger" id="del">Delete</button>` : ''}<button class="btn" id="save">Save</button></div></div>
+      <div class="acts">${!isNew ? `<a class="btn ghost" target="_blank" rel="noopener" href="../${P ? 'project.html?slug=' : 'post.html?slug='}${esc(r.slug)}">View on site</a><button class="btn danger" id="del">Delete</button>` : ''}<button class="btn" id="save">Save</button></div></div>
       <div class="ed"><form class="card" id="ef" onsubmit="return false">
         <label>Title<input name="title" required value="${esc(r.title)}"></label>
         <label>URL slug <span class="hint">lowercase-with-hyphens · auto-filled from title</span><input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value="${esc(r.slug)}"></label>
